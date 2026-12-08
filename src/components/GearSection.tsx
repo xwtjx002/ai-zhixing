@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { ArrowRight, Boxes, Check, GitCompareArrows, Layers, RotateCw, Search, ShieldAlert, X } from 'lucide-react';
 import { gearItems } from '../data/content';
 import { matchesQuery } from '../lib/utils';
+import { LinkChips } from './LinkChips';
 import type { GearItem } from '../types';
 
 type GearCategory = '全部' | GearItem['category'];
@@ -25,7 +26,7 @@ function StatBar({ value, label, code, inverse = false }: { value: number; label
 }
 
 /** 装备库：AI 工具矩阵，3D 翻转卡 + 分类检索 + 三件对比。 */
-export function GearSection() {
+export function GearSection({ onJump }: { onJump: (href: string) => void }) {
   const [category, setCategory] = useState<GearCategory>('全部');
   const [query, setQuery] = useState('');
   const [flipped, setFlipped] = useState<string[]>([]);
@@ -50,7 +51,7 @@ export function GearSection() {
       <div className="content-section section-shell">
         <div className="section-heading split-heading">
           <div>
-            <div className="eyebrow"><span>05</span>装备库</div>
+            <div className="eyebrow"><span>08</span>装备库</div>
             <h2 className="glitch-heading" data-text="别收集工具，先配装备。">别收集工具，<br />先配装备。</h2>
           </div>
           <div className="section-heading-aside">
@@ -111,6 +112,7 @@ export function GearSection() {
                     <div className="gear-spec-row"><b>替代</b><span>{item.alternative}</span></div>
                     <StatBar value={item.learningCurve} label="上手难度" code="LRN" inverse />
                     <p className="gear-caution"><ShieldAlert size={14} />{item.caution}</p>
+                    {item.links && item.links.length > 0 && <LinkChips links={item.links} onJump={onJump} compact />}
                     <button className={`gear-compare ${inCompare ? 'on' : ''}`} onClick={() => toggleCompare(item.id)} tabIndex={isFlipped ? 0 : -1}>
                       {inCompare ? <Check size={14} /> : <GitCompareArrows size={14} />}{inCompare ? '已加入对比' : '加入对比'}
                     </button>

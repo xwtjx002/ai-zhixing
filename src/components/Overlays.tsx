@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, CalendarDays, Check, Clock3, Copy, ExternalLink, FileText, Search, ShieldAlert, Wrench, X } from 'lucide-react';
-import type { MonetizationRoute, NewsItem, Term, Workflow } from '../types';
+import { ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, CalendarDays, Check, Clock3, Copy, Cpu, ExternalLink, FileText, Search, ShieldAlert, Wrench, X } from 'lucide-react';
+import type { AgentGuide, MonetizationRoute, NewsItem, Term, Workflow } from '../types';
 import { formatChineseDate, matchesQuery } from '../lib/utils';
+import { LinkChips } from './LinkChips';
 
 export type Selection =
   | { kind: 'news'; data: NewsItem }
   | { kind: 'term'; data: Term }
   | { kind: 'workflow'; data: Workflow }
-  | { kind: 'route'; data: MonetizationRoute };
+  | { kind: 'route'; data: MonetizationRoute }
+  | { kind: 'agent'; data: AgentGuide };
 
 interface ModalShellProps {
   children: ReactNode;
@@ -51,18 +53,20 @@ interface SearchModalProps {
   terms: Term[];
   workflows: Workflow[];
   routes: MonetizationRoute[];
+  agents: AgentGuide[];
   onClose: () => void;
   onSelect: (selection: Selection) => void;
 }
 
-export function SearchModal({ news, terms, workflows, routes, onClose, onSelect }: SearchModalProps) {
+export function SearchModal({ news, terms, workflows, routes, agents, onClose, onSelect }: SearchModalProps) {
   const [query, setQuery] = useState('');
   const results = [
+    ...agents.filter((item) => matchesQuery(query, item.name, item.vendor, item.tagline, item.summary, item.kind, item.region)).slice(0, 5).map((data) => ({ kind: 'agent' as const, data, title: `${data.name} · ${data.vendor}`, meta: `智能体教程 / ${data.region} / ${data.kind}`, icon: Cpu })),
     ...terms.filter((item) => matchesQuery(query, item.name, item.english, item.short, item.category)).slice(0, 4).map((data) => ({ kind: 'term' as const, data, title: `${data.name} · ${data.english}`, meta: `术语 / ${data.category}`, icon: BookOpen })),
     ...workflows.filter((item) => matchesQuery(query, item.title, item.subtitle, item.description)).slice(0, 3).map((data) => ({ kind: 'workflow' as const, data, title: data.title, meta: '降本增效 / 实操教程', icon: Wrench })),
     ...routes.filter((item) => matchesQuery(query, item.title, item.tagline, item.bestFor)).slice(0, 3).map((data) => ({ kind: 'route' as const, data, title: data.title, meta: 'AI 变现 / 商业验证', icon: BriefcaseBusiness })),
     ...news.filter((item) => matchesQuery(query, item.title, item.summary, item.source, item.category)).slice(0, 4).map((data) => ({ kind: 'news' as const, data, title: data.title, meta: `${data.source} / ${formatChineseDate(data.publishedAt)}`, icon: FileText })),
-  ].slice(0, 10);
+  ].slice(0, 12);
 
   return (
     <div className="search-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
@@ -76,7 +80,7 @@ export function SearchModal({ news, terms, workflows, routes, onClose, onSelect 
           })}
           {results.length === 0 && <div className="empty-state"><Search size={28} /><h3>暂时没有找到“{query}”</h3><p>试试“RAG”“客服”“内容”或“变现”。</p></div>}
         </div>
-        <div className="search-hint"><span>点击结果查看完整内容</span><span>知识库共 {terms.length + workflows.length + routes.length + news.length} 条</span></div>
+        <div className="search-hint"><span>点击结果查看完整内容</span><span>知识库共 {terms.length + workflows.length + routes.length + news.length + agents.length} 条</span></div>
       </div>
     </div>
   );
@@ -87,7 +91,90 @@ function CopyButton({ text, onCopy, label = '复制模板' }: { text: string; on
   return <button className="button button-outline button-small" onClick={() => { onCopy(text); setCopied(true); window.setTimeout(() => setCopied(false), 1800); }}>{copied ? <Check size={16} /> : <Copy size={16} />}{copied ? '已复制' : label}</button>;
 }
 
-export function DetailDrawer({ selection, onClose, onCopy }: { selection: Selection; onClose: () => void; onCopy: (text: string) => void }) {
+export function DetailDrawer({ selection, onClose, onCopy, onJump, readAgents = [], onToggleAgent }: {
+  selection: Selection;
+  onClose: () => void;
+  onCopy: (text: string) => void;
+  onJump: (href: string) => void;
+  readAgents?: string[];
+  onToggleAgent?: (id: string) => void;
+}) {
+  if (selection.kind === 'agent') {
+    const agent = selection.data;
+    const isRead = readAgents.includes(agent.id);
+    return <ModalShell onClose={onClose} label={`${agent.name}上手教程`} wide>
+      <div className="drawer-hero agent-drawer-hero" data-accent={agent.accent}>
+        <div className="drawer-kicker"><span>{agent.region}</span><span>{agent.kind}</span><span>难度 {agent.difficulty}/5</span><span>约 {agent.minutes} 分钟</span></div>
+        <h2>{agent.name}</h2>
+        <p className="drawer-english">{agent.vendor}</p>
+        <p className="drawer-lead">{agent.summary}</p>
+        <div className="drawer-meta-grid">
+          <span><Clock3 size={16} />{agent.pricing}</span>
+          <span><Wrench size={16} />前置：{agent.prerequisites}</span>
+        </div>
+        <div className="agent-drawer-links">
+          <LinkChips links={[{ label: '官网', href: agent.site }, { label: '官方文档', href: agent.docs }, { label: '定价页', href: agent.pricingUrl }]} onJump={onJump} compact />
+        </div>
+      </div>
+
+      <div className="plain-language-box"><span>先看结论</span><p>{agent.tagline}</p></div>
+
+      <div className="agent-drawer-facts">
+        <div><span>最适合</span><p>{agent.bestFor}</p></div>
+        <div><span>不适合</span><p>{agent.notFor}</p></div>
+      </div>
+
+      <DrawerSection number="01" title="照着做，跑通一遍">
+        <div className="tutorial-steps agent-steps">
+          {agent.steps.map((step, index) => (
+            <div className="tutorial-step" key={step.title}>
+              <span className="step-index">{index + 1}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.action}</p>
+                {step.command && (
+                  <div className="agent-command">
+                    <pre>{step.command}</pre>
+                    <CopyButton text={step.command} onCopy={onCopy} label="复制命令" />
+                  </div>
+                )}
+                <small><Check size={14} />自检：{step.check}</small>
+                {step.link && <LinkChips links={[step.link]} onJump={onJump} compact />}
+              </div>
+            </div>
+          ))}
+        </div>
+      </DrawerSection>
+
+      <DrawerSection number="02" title="跑通后要交付的东西">
+        <div className="action-advice"><span>交付物</span><p>{agent.deliverable}</p></div>
+      </DrawerSection>
+
+      <DrawerSection number="03" title="逐步深入">
+        <ul className="check-list">{agent.advanced.map((item) => <li key={item}><ArrowRight size={16} />{item}</li>)}</ul>
+      </DrawerSection>
+
+      <DrawerSection number="04" title="别踩这些坑">
+        <ul className="warning-list">{agent.pitfalls.map((item) => <li key={item}><ShieldAlert size={16} />{item}</li>)}</ul>
+      </DrawerSection>
+
+      <DrawerSection number="05" title="自测清单">
+        <ul className="check-list">{agent.checklist.map((item) => <li key={item}><Check size={16} />{item}</li>)}</ul>
+      </DrawerSection>
+
+      {onToggleAgent && (
+        <button
+          type="button"
+          className={`button button-full agent-drawer-done ${isRead ? 'button-outline' : 'button-primary'}`}
+          onClick={() => onToggleAgent(agent.id)}
+          aria-pressed={isRead}
+        >
+          <Check size={17} />{isRead ? `已跑通 · 获得 ${agent.xp} XP` : `我跑通了，领取 ${agent.xp} XP`}
+        </button>
+      )}
+    </ModalShell>;
+  }
+
   if (selection.kind === 'term') {
     const term = selection.data;
     return <ModalShell onClose={onClose} label={`${term.name}术语解释`}>
@@ -97,6 +184,7 @@ export function DetailDrawer({ selection, onClose, onCopy }: { selection: Select
       <DrawerSection number="02" title="一个具体例子"><div className="example-box"><FileText size={19} /><p>{term.example}</p></div></DrawerSection>
       <DrawerSection number="03" title="什么时候会用到"><div className="tag-list">{term.useCases.map((item) => <span key={item}>{item}</span>)}</div></DrawerSection>
       <DrawerSection number="04" title="别踩这些坑"><ul className="warning-list">{term.pitfalls.map((item) => <li key={item}><ShieldAlert size={16} />{item}</li>)}</ul></DrawerSection>
+      {term.docs && term.docs.length > 0 && <DrawerSection number="05" title="官方文档与延伸阅读"><LinkChips links={term.docs} onJump={onJump} /></DrawerSection>}
       <div className="related-terms"><span>继续了解</span><div>{term.related.map((item) => <span key={item}>{item}</span>)}</div></div>
     </ModalShell>;
   }
@@ -118,7 +206,8 @@ export function DetailDrawer({ selection, onClose, onCopy }: { selection: Select
     return <ModalShell onClose={onClose} label={`${workflow.title}完整教程`} wide>
       <div className="drawer-hero"><div className="drawer-kicker"><span>降本增效</span><span>{workflow.level}</span></div><h2>{workflow.title}</h2><p className="drawer-lead">{workflow.description}</p><div className="drawer-meta-grid"><span><Clock3 size={16} />{workflow.duration}</span><span><Wrench size={16} />{workflow.tools.join(' + ')}</span></div></div>
       <div className="action-advice"><span>本次试点要交付什么</span><p>{workflow.outcome}</p></div>
-      <DrawerSection number="01" title="从入门到上线的操作步骤"><div className="tutorial-steps">{workflow.steps.map((step, index) => <div className="tutorial-step" key={step.title}><span className="step-index">{index + 1}</span><div><h3>{step.title}</h3><p>{step.description}</p><small><Check size={14} />交付物：{step.deliverable}</small></div></div>)}</div></DrawerSection>
+      <DrawerSection number="01" title="从入门到上线的操作步骤"><div className="tutorial-steps">{workflow.steps.map((step, index) => <div className="tutorial-step" key={step.title}><span className="step-index">{index + 1}</span><div><h3>{step.title}</h3><p>{step.description}</p><small><Check size={14} />交付物：{step.deliverable}</small>{step.links && step.links.length > 0 && <LinkChips links={step.links} onJump={onJump} compact />}</div></div>)}</div></DrawerSection>
+      {workflow.links && workflow.links.length > 0 && <DrawerSection number="02" title="配套工具与文档"><LinkChips links={workflow.links} onJump={onJump} /></DrawerSection>}
       <DrawerSection number="02" title="可直接改写的提示词"><div className="prompt-box"><pre>{workflow.prompt}</pre><CopyButton text={workflow.prompt} onCopy={onCopy} /></div></DrawerSection>
       <DrawerSection number="03" title="怎么判断有没有效果"><div className="metrics-grid">{workflow.metrics.map((item) => <span key={item}><Check size={15} />{item}</span>)}</div><p className="small-note">先记录至少一周基线，再开始试点。节省时间不等于可直接折算为现金，人员成本变化需要单独核算。</p></DrawerSection>
     </ModalShell>;

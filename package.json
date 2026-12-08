@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "update:news": "node scripts/update-news.mjs"
+    "update:news": "node scripts/update-news.mjs",
+    "update:knowledge": "node scripts/update-knowledge.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

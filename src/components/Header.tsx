@@ -9,10 +9,13 @@ interface HeaderProps {
 const navItems = [
   { label: '今日 AI', href: '#news', code: '01' },
   { label: '术语词典', href: '#glossary', code: '02' },
-  { label: '降本增效', href: '#workflows', code: '03' },
-  { label: 'AI 变现', href: '#monetization', code: '04' },
-  { label: '装备库', href: '#gear', code: '05' },
-  { label: '学习路径', href: '#roadmap', code: '06' },
+  { label: '知识库', href: '#knowledge', code: '03' },
+  { label: '降本增效', href: '#workflows', code: '04' },
+  { label: 'Agent 教程', href: '#agents', code: '05' },
+  { label: '段位', href: '#rank', code: '06' },
+  { label: 'AI 变现', href: '#monetization', code: '07' },
+  { label: '装备库', href: '#gear', code: '08' },
+  { label: '学习路径', href: '#roadmap', code: '09' },
 ];
 
 export function Header({ onSearch, progress }: HeaderProps) {
@@ -66,9 +69,9 @@ export function Header({ onSearch, progress }: HeaderProps) {
             <span>搜索知识库</span>
             <kbd>Ctrl K</kbd>
           </button>
-          <a className="progress-link" href="#roadmap" aria-label={`学习进度 ${progress}%`}>
+          <a className="progress-link" href="#rank" aria-label={`学习进度 ${progress}%`}>
             <span className="progress-ring" style={{ '--progress': `${progress * 3.6}deg` } as React.CSSProperties}><i /></span>
-            <span>我的学习</span>
+            <span>我的段位</span>
             <ArrowUpRight size={15} />
           </a>
           <button className="mobile-menu-button icon-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label={menuOpen ? '关闭导航' : '打开导航'}>

@@ -11,7 +11,7 @@ export function MonetizationSection({ routes, onSelect }: MonetizationSectionPro
     <section className="monetization-wrap reveal" id="monetization">
       <div className="content-section section-shell">
         <div className="section-heading split-heading">
-          <div><div className="eyebrow"><span>04</span>AI 变现</div><h2>先卖出去，<br />再谈“被动收入”。</h2></div>
+          <div><div className="eyebrow"><span>07</span>AI 变现</div><h2>先卖出去，<br />再谈“被动收入”。</h2></div>
           <div className="section-heading-aside"><p>从你已经理解的行业出发，用一个小交付物验证付费。没有“躺赚”话术，只有访谈、样品、报价与验收。</p><span className="section-mini-note"><Target size={15} />先验证客户，再投入开发</span></div>
         </div>
         <div className="monetization-layout">

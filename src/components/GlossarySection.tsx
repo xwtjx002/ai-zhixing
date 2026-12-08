@@ -39,7 +39,7 @@ export function GlossarySection({ terms, onSelect }: GlossarySectionProps) {
               <button className="term-card" data-tilt="11" key={term.id} onClick={() => onSelect(term)}>
                 <div className="term-card-top"><span>{term.level}</span><Braces size={17} /></div>
                 <div className="term-card-name"><h3>{term.name}</h3><span>{term.english}</span></div><p>{term.short}</p>
-                <div className="term-card-bottom"><span>{term.category}</span><ArrowUpRight size={16} /></div>
+                <div className="term-card-bottom"><span>{term.category}</span>{term.docs && term.docs.length > 0 && <span className="term-card-docs">含 {term.docs.length} 条文档</span>}<ArrowUpRight size={16} /></div>
               </button>
             ))}
           </div>

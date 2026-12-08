@@ -2,11 +2,12 @@ import { useMemo, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Calculator, Check, ChevronRight, Clock3, Copy, ExternalLink, FlaskConical, ShieldCheck, Wrench } from 'lucide-react';
 import { caseStudies } from '../data/content';
 import { calculateRoi } from '../lib/utils';
+import { LinkChips } from './LinkChips';
 import type { Workflow } from '../types';
 
-interface WorkflowSectionProps { workflows: Workflow[]; onSelect: (workflow: Workflow) => void; onCopy: (text: string) => void }
+interface WorkflowSectionProps { workflows: Workflow[]; onSelect: (workflow: Workflow) => void; onCopy: (text: string) => void; onJump: (href: string) => void }
 
-export function WorkflowSection({ workflows, onSelect, onCopy }: WorkflowSectionProps) {
+export function WorkflowSection({ workflows, onSelect, onCopy, onJump }: WorkflowSectionProps) {
   const [activeId, setActiveId] = useState(workflows[0].id);
   const active = workflows.find((item) => item.id === activeId)!;
   const [volume, setVolume] = useState(300);
@@ -19,7 +20,7 @@ export function WorkflowSection({ workflows, onSelect, onCopy }: WorkflowSection
   return (
     <section className="content-section workflows-section section-shell reveal" id="workflows">
       <div className="section-heading split-heading">
-        <div><div className="eyebrow"><span>03</span>降本增效</div><h2>别问 AI 能做什么，<br />先看哪里在重复。</h2></div>
+        <div><div className="eyebrow"><span>04</span>降本增效</div><h2>别问 AI 能做什么，<br />先看哪里在重复。</h2></div>
         <div className="section-heading-aside"><p>从高频、低风险、可验收的任务开始。每条教程都有操作步骤、交付物、提示词和效果指标。</p><span className="section-mini-note"><FlaskConical size={15} />先做小试点，再扩大自动化</span></div>
       </div>
       <div className="workflow-explorer">
@@ -32,6 +33,7 @@ export function WorkflowSection({ workflows, onSelect, onCopy }: WorkflowSection
           <div className="tool-list">{active.tools.map((tool) => <span key={tool}>{tool}</span>)}</div>
           <div className="mini-steps">{active.steps.slice(0, 3).map((step, index) => <div key={step.title}><span>{index + 1}</span><div><strong>{step.title}</strong><p>{step.description}</p></div></div>)}</div>
           <div className="workflow-outcome"><Check size={18} /><p><strong>试点验收：</strong>{active.outcome}</p></div>
+          {active.links && active.links.length > 0 && <LinkChips links={active.links} onJump={onJump} compact />}
           <div className="workflow-preview-actions"><button className="button button-primary" onClick={() => onSelect(active)}>查看完整 {active.steps.length} 步教程<ArrowRight size={17} /></button><button className="button button-outline" onClick={() => onCopy(active.prompt)}><Copy size={16} />复制提示词</button></div>
         </div>
       </div>

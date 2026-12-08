@@ -1,4 +1,4 @@
-import type { Achievement, CaseStudy, GearItem, MonetizationRoute, NewsItem, RoadmapStage, SkillKey, Term, Workflow } from '../types';
+import type { Achievement, CaseStudy, GearItem, JumpLink, MonetizationRoute, NewsItem, RoadmapStage, SkillKey, Term, Workflow } from '../types';
 
 export const fallbackNews: NewsItem[] = [
   {
@@ -63,7 +63,7 @@ export const fallbackNews: NewsItem[] = [
   },
 ];
 
-export const terms: Term[] = [
+const termsBase: Term[] = [
   {
     id: 'llm', name: '大语言模型', english: 'LLM', category: '基础概念', level: '入门',
     short: '通过学习海量文本规律，预测并生成内容的模型。',
@@ -186,6 +186,66 @@ export const terms: Term[] = [
   },
 ];
 
+/** 每个术语对应的官方文档 / 权威出处，点击直接跳转 */
+const termDocs: Record<string, JumpLink[]> = {
+  llm: [
+    { label: 'OpenAI · 模型介绍', href: 'https://platform.openai.com/docs/models' },
+    { label: 'Anthropic · 模型总览', href: 'https://docs.anthropic.com/en/docs/about-claude/models/overview' },
+    { label: '站内 · 智能体教程', href: '#agents' },
+  ],
+  token: [
+    { label: 'OpenAI · 分词器', href: 'https://platform.openai.com/tokenizer' },
+    { label: 'OpenAI · 计费说明', href: 'https://openai.com/api/pricing/' },
+  ],
+  prompt: [
+    { label: 'Anthropic · 提示词工程指南', href: 'https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview' },
+    { label: 'OpenAI · 提示词工程', href: 'https://platform.openai.com/docs/guides/prompt-engineering' },
+    { label: '站内 · 降本增效教程', href: '#workflows' },
+  ],
+  context: [
+    { label: 'Anthropic · 上下文窗口说明', href: 'https://docs.anthropic.com/en/docs/about-claude/models/overview' },
+    { label: 'Google · 长上下文最佳实践', href: 'https://ai.google.dev/gemini-api/docs/long-context' },
+  ],
+  rag: [
+    { label: 'Dify · 知识库文档', href: 'https://docs.dify.ai/zh-hans/guides/knowledge-base' },
+    { label: 'LangChain · RAG 教程', href: 'https://python.langchain.com/docs/tutorials/rag/' },
+    { label: '站内 · Dify 上手教程', href: 'agent:dify' },
+  ],
+  embedding: [
+    { label: 'OpenAI · Embeddings 指南', href: 'https://platform.openai.com/docs/guides/embeddings' },
+    { label: 'Hugging Face · 嵌入模型', href: 'https://huggingface.co/models?pipeline_tag=sentence-similarity' },
+  ],
+  finetuning: [
+    { label: 'OpenAI · 微调指南', href: 'https://platform.openai.com/docs/guides/fine-tuning' },
+    { label: 'Hugging Face · 微调课程', href: 'https://huggingface.co/learn/nlp-course/chapter3/1' },
+  ],
+  multimodal: [
+    { label: 'OpenAI · 视觉理解', href: 'https://platform.openai.com/docs/guides/vision' },
+    { label: 'Google · 多模态 API', href: 'https://ai.google.dev/gemini-api/docs/vision' },
+  ],
+  agent: [
+    { label: 'OpenAI · Agents SDK', href: 'https://openai.github.io/openai-agents-python/' },
+    { label: 'LangGraph · 智能体编排', href: 'https://langchain-ai.github.io/langgraph/' },
+    { label: '站内 · 国内外 Agent 教程', href: '#agents' },
+  ],
+  mcp: [
+    { label: 'MCP · 官方规范', href: 'https://modelcontextprotocol.io' },
+    { label: 'MCP · 服务器列表', href: 'https://github.com/modelcontextprotocol/servers' },
+    { label: '站内 · OpenClaw 教程', href: 'agent:openclaw' },
+  ],
+  hallucination: [
+    { label: 'Anthropic · 减少幻觉', href: 'https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations' },
+    { label: '站内 · 评测与治理阶段', href: '#roadmap' },
+  ],
+  workflow: [
+    { label: 'n8n · 文档', href: 'https://docs.n8n.io' },
+    { label: 'Dify · 工作流', href: 'https://docs.dify.ai/zh-hans/guides/workflow' },
+    { label: '站内 · n8n 上手教程', href: 'agent:n8n' },
+  ],
+};
+
+export const terms: Term[] = termsBase.map((term) => ({ ...term, docs: termDocs[term.id] }));
+
 export const workflows: Workflow[] = [
   {
     id: 'knowledge-base', number: '01', title: '客服知识库与回复助手', subtitle: '先从高频、低风险问题开始',
@@ -201,6 +261,13 @@ export const workflows: Workflow[] = [
     ],
     prompt: '你是客服回复助手。只能依据【检索到的资料】回答。\n1. 先判断用户的产品型号、地区和问题类型；信息不足时提出一个最关键的追问。\n2. 每个结论后标注资料标题；没有资料支持时，只回复“该问题需要人工确认”，不要猜测。\n3. 涉及退款特例、法律责任、账户安全或人身风险时，立即转人工。\n4. 输出：问题判断 / 回复草稿 / 引用来源 / 是否转人工。',
     metrics: ['有依据回答率', '客服采用率', '平均处理时长', '错误升级数'],
+    agentIds: ['coze', 'dify', 'yuanqi'],
+    links: [
+      { label: 'Dify · 知识库文档', href: 'https://docs.dify.ai/zh-hans/guides/knowledge-base', kind: 'external' },
+      { label: '扣子 · 知识库', href: 'https://docs.coze.cn', kind: 'external' },
+      { label: '站内 · 扣子上手教程', href: 'agent:coze' },
+      { label: '站内 · Dify 上手教程', href: 'agent:dify' },
+    ],
   },
   {
     id: 'content-engine', number: '02', title: '内容团队生产工作流', subtitle: '把创意留给人，把变体交给 AI',
@@ -216,6 +283,12 @@ export const workflows: Workflow[] = [
     ],
     prompt: '请基于【事实底稿】创建内容初稿，不得补充底稿之外的产品事实或数字。\n先输出：①核心观点一句话；②三个事实依据及对应原文；③目标读者的一个具体问题。\n再按【渠道要求】生成初稿。无法确认的信息标记为【待核实】，不要自行补全。最后附一份事实核验清单，列出所有数字、人名、引用与可能涉及版权的素材。',
     metrics: ['人工修改时长', '事实错误数', '定稿周期', '有效留资率'],
+    agentIds: ['workbuddy', 'coze'],
+    links: [
+      { label: 'WorkBuddy · 官方文档', href: 'https://www.workbuddy.ai/docs/zh/workbuddy/Overview', kind: 'external' },
+      { label: 'Anthropic · 提示词工程', href: 'https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview', kind: 'external' },
+      { label: '站内 · WorkBuddy 教程', href: 'agent:workbuddy' },
+    ],
   },
   {
     id: 'sales-followup', number: '03', title: '销售会议跟进自动化', subtitle: '从录音到 CRM，但发送权留给人',
@@ -231,6 +304,12 @@ export const workflows: Workflow[] = [
     ],
     prompt: '根据【会议转写】提取客户信息。只使用原文明确表达的内容，不得推断预算、意向或承诺。\n输出字段：客户原话中的核心问题 / 已确认需求 / 未决问题 / 下一步动作 / 负责人 / 明确日期 / 对应原文时间戳。\n随后生成一封不超过 300 字的跟进邮件草稿，主题简洁，不夸大会议结论。所有未确认字段标记“待销售补充”。',
     metrics: ['纪要修改率', '会后跟进时长', '行动项漏记数', '客户投诉数'],
+    agentIds: ['n8n', 'workbuddy'],
+    links: [
+      { label: 'n8n · 官方文档', href: 'https://docs.n8n.io', kind: 'external' },
+      { label: '飞书开放平台', href: 'https://open.feishu.cn/document/', kind: 'external' },
+      { label: '站内 · n8n 上手教程', href: 'agent:n8n' },
+    ],
   },
 ];
 
@@ -324,89 +403,143 @@ export const skillAxes: { key: SkillKey; label: string; short: string; hint: str
 export const achievements: Achievement[] = [
   { id: 'boot', code: 'ACH-01', name: '冷启动', description: '完成第一个任务，链路通电。', threshold: 1, kind: 'count' },
   { id: 'momentum', code: 'ACH-02', name: '进入惯性', description: '累计完成 5 个任务，习惯开始成型。', threshold: 5, kind: 'count' },
-  { id: 'halfway', code: 'ACH-03', name: '半程信号', description: '完成一半任务，方法论已经跑通。', threshold: 10, kind: 'count' },
-  { id: 'stage-foundation', code: 'ACH-04', name: '边界清晰', description: '通关「看懂 AI」全部任务。', threshold: 0, kind: 'stage', stageId: 'foundation' },
-  { id: 'stage-tooling', code: 'ACH-05', name: '模板固化', description: '通关「用对工具」全部任务。', threshold: 0, kind: 'stage', stageId: 'tooling' },
-  { id: 'stage-workflow', code: 'ACH-06', name: '流程通电', description: '通关「改造工作」全部任务。', threshold: 0, kind: 'stage', stageId: 'workflow-stage' },
-  { id: 'stage-business', code: 'ACH-07', name: '需求确认', description: '通关「验证商业」全部任务。', threshold: 0, kind: 'stage', stageId: 'business' },
-  { id: 'full', code: 'ACH-08', name: '全线贯通', description: '20 个任务全部完成，你已经有作品而不是收藏。', threshold: 0, kind: 'all' },
-];
-
-export const rankTiers: { min: number; title: string; code: string }[] = [
-  { min: 0, title: '观察者', code: 'LV.0 OBSERVER' },
-  { min: 120, title: '接线员', code: 'LV.1 OPERATOR' },
-  { min: 320, title: '调参师', code: 'LV.2 TUNER' },
-  { min: 600, title: '流程工程师', code: 'LV.3 ENGINEER' },
-  { min: 900, title: '验证者', code: 'LV.4 VALIDATOR' },
-  { min: 1200, title: '知行合一', code: 'LV.5 ARCHITECT' },
+  { id: 'agent-first', code: 'ACH-03', name: '第一次放权', description: '跑通第一个智能体教程，让它真的替你做了一件事。', threshold: 1, kind: 'agent' },
+  { id: 'agent-dual', code: 'ACH-04', name: '双线作战', description: '国内外各跑通一个智能体，知道两边的差异。', threshold: 2, kind: 'agent-region' },
+  { id: 'stage-foundation', code: 'ACH-05', name: '边界清晰', description: '通关「看懂 AI」全部任务。', threshold: 0, kind: 'stage', stageId: 'foundation' },
+  { id: 'stage-tooling', code: 'ACH-06', name: '模板固化', description: '通关「用对工具」全部任务。', threshold: 0, kind: 'stage', stageId: 'tooling' },
+  { id: 'stage-workflow', code: 'ACH-07', name: '流程通电', description: '通关「改造工作」全部任务。', threshold: 0, kind: 'stage', stageId: 'workflow-stage' },
+  { id: 'stage-agents', code: 'ACH-08', name: '驯兽成功', description: '通关「玩转智能体」全部任务。', threshold: 0, kind: 'stage', stageId: 'agents' },
+  { id: 'stage-eval', code: 'ACH-09', name: '有据可依', description: '通关「评测与治理」全部任务。', threshold: 0, kind: 'stage', stageId: 'eval' },
+  { id: 'stage-business', code: 'ACH-10', name: '需求确认', description: '通关「验证商业」全部任务。', threshold: 0, kind: 'stage', stageId: 'business' },
+  { id: 'first-project', code: 'ACH-11', name: '作品交付', description: '验收第一个阶段作品，从「学过」变成「做过」。', threshold: 1, kind: 'project' },
+  { id: 'full', code: 'ACH-12', name: '全线贯通', description: '31 个任务全部完成，你已经有作品而不是收藏。', threshold: 0, kind: 'all' },
 ];
 
 export const roadmap: RoadmapStage[] = [
   {
     id: 'foundation', days: '第 1–7 天', title: '看懂 AI', subtitle: '建立正确的能力边界',
-    codename: 'BOOT SEQUENCE', accent: 'cyan',
+    codename: 'BOOT SEQUENCE', accent: 'cyan', rank: '入门',
     brief: '先搞清楚它是什么、在哪会骗你。这一阶段不产出代码，只产出一张你自己敢签字的能力边界清单。',
     goal: '能独立解释 8 个核心术语，并识别 3 种常见夸大宣传。',
     checkpoint: '通关判定：把清单讲给一个完全不懂 AI 的同事听，对方能复述出「它擅长什么、什么时候会胡说」。',
     outcomes: ['能用大白话解释 LLM / Token / 幻觉 / RAG', '看到宣传标题能判断哪句是事实、哪句是营销', '知道什么任务不该交给模型'],
-    resources: [{ label: '术语词典 · 基础概念', href: '#glossary' }, { label: '今日情报 · 官方信源', href: '#news' }],
+    resources: [
+      { label: '术语词典 · 基础概念', href: '#glossary' },
+      { label: '今日情报 · 官方信源', href: '#news' },
+      { label: 'Anthropic · 提示词工程指南', href: 'https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview', kind: 'external' },
+    ],
     tasks: [
-      { id: 'f1', label: '读大语言模型、Token、提示词和幻觉', minutes: 35, skill: 'concept', xp: 40, tier: '基础', detail: '在术语词典里依次打开这四个词条，每个只读「大白话 + 一个例子」，用自己的话在笔记里重写一遍，不要复制原文。', deliverable: '四段自己写的解释，每段不超过 60 字' },
-      { id: 'f2', label: '用同一任务测试两款模型并记录差异', minutes: 30, skill: 'eval', xp: 45, tier: '基础', detail: '选一个你真实会做的任务（例如把会议记录整理成待办），同一段输入分别喂给两个模型，记录输出结构、遗漏项和编造项。', deliverable: '一张双模型对照表，含 3 条差异结论' },
-      { id: 'f3', label: '完成一次「事实核验 + 来源检查」练习', minutes: 25, skill: 'eval', xp: 40, tier: '基础', detail: '让模型输出 5 条带数字的行业结论，逐条去找原始出处。找不到出处的直接标红，这就是幻觉的高发区。', deliverable: '5 条结论的核验记录，标注可查/不可查' },
-      { id: 'f4', label: '列出 3 类不该交给 AI 的任务', minutes: 20, skill: 'concept', xp: 35, tier: '进阶', detail: '从合规、事实精度、责任归属三个角度各找一个反例，写清楚「如果出错，代价由谁承担」。', deliverable: '一份红线清单，含 3 个具体场景' },
-      { id: 'f5', label: '画出自己的 AI 能力边界清单', minutes: 30, skill: 'concept', xp: 50, tier: '进阶', detail: '把前面四步的结论合并成一张两栏表：左栏「现在就能交给它」，右栏「必须人工兜底」，每行给一个判断依据。', deliverable: '阶段作品的前身：一张可分享的能力边界表' },
+      { id: 'f1', label: '读大语言模型、Token、提示词和幻觉', minutes: 35, skill: 'concept', xp: 40, tier: '基础', detail: '在术语词典里依次打开这四个词条，每个只读「大白话 + 一个例子」，用自己的话在笔记里重写一遍，不要复制原文。', deliverable: '四段自己写的解释，每段不超过 60 字', termIds: ['llm', 'token', 'prompt', 'hallucination'], links: [{ label: '术语词典', href: '#glossary' }] },
+      { id: 'f2', label: '用同一任务测试两款模型并记录差异', minutes: 30, skill: 'eval', xp: 45, tier: '基础', detail: '选一个你真实会做的任务（例如把会议记录整理成待办），同一段输入分别喂给两个模型，记录输出结构、遗漏项和编造项。', deliverable: '一张双模型对照表，含 3 条差异结论', termIds: ['llm', 'token'], links: [{ label: 'OpenAI · 模型总览', href: 'https://platform.openai.com/docs/models', kind: 'external' }] },
+      { id: 'f3', label: '完成一次「事实核验 + 来源检查」练习', minutes: 25, skill: 'eval', xp: 40, tier: '基础', detail: '让模型输出 5 条带数字的行业结论，逐条去找原始出处。找不到出处的直接标红，这就是幻觉的高发区。', deliverable: '5 条结论的核验记录，标注可查/不可查', termIds: ['hallucination'], agentIds: ['perplexity'], links: [{ label: 'Perplexity 上手教程', href: 'agent:perplexity' }] },
+      { id: 'f4', label: '列出 3 类不该交给 AI 的任务', minutes: 20, skill: 'concept', xp: 35, tier: '进阶', detail: '从合规、事实精度、责任归属三个角度各找一个反例，写清楚「如果出错，代价由谁承担」。', deliverable: '一份红线清单，含 3 个具体场景', termIds: ['hallucination', 'agent'], links: [{ label: '生成式 AI 风险管理框架', href: 'https://www.nist.gov/itl/ai-risk-management-framework' }, { label: '术语 · 幻觉', href: 'term:hallucination' }] },
+      { id: 'f5', label: '画出自己的 AI 能力边界清单', minutes: 30, skill: 'concept', xp: 50, tier: '进阶', detail: '把前面四步的结论合并成一张两栏表：左栏「现在就能交给它」，右栏「必须人工兜底」，每行给一个判断依据。', deliverable: '阶段作品的前身：一张可分享的能力边界表', termIds: ['llm', 'hallucination'], links: [{ label: 'NIST AI 风险管理框架', href: 'https://www.nist.gov/itl/ai-risk-management-framework' }, { label: '术语 · 幻觉', href: 'term:hallucination' }] },
     ],
     project: '阶段作品：一张自己的 AI 能力边界清单',
   },
   {
     id: 'tooling', days: '第 8–14 天', title: '用对工具', subtitle: '把聊天变成稳定方法',
-    codename: 'TEMPLATE FORGE', accent: 'magenta',
+    codename: 'TEMPLATE FORGE', accent: 'magenta', rank: '入门',
     brief: '聊天是随机的，模板是可复现的。这一阶段把一次好运气，压成一个别人也能用的模板。',
     goal: '围绕一个真实任务，做出可重复使用的提示词和检查表。',
     checkpoint: '通关判定：把模板交给同事，他不问你问题也能跑出结构一致的结果。',
     outcomes: ['会写含角色、输入、规则、输出格式的四段式提示词', '有一份 10 组输入的测试记录', '知道模板在什么输入下会崩'],
-    resources: [{ label: '降本增效 · 提示词模板', href: '#workflows' }, { label: '装备库 · 对话模型', href: '#gear' }],
+    resources: [
+      { label: '降本增效 · 提示词模板', href: '#workflows' },
+      { label: '装备库 · 对话模型', href: '#gear' },
+      { label: 'OpenAI · 提示词工程', href: 'https://platform.openai.com/docs/guides/prompt-engineering', kind: 'external' },
+    ],
     tasks: [
-      { id: 't1', label: '拆解一个高频任务的输入、规则与输出', minutes: 30, skill: 'workflow', xp: 45, tier: '基础', detail: '挑一个你本周重复做过 3 次以上的任务，写成三栏：输入是什么、中间有哪些硬规则、输出验收标准是什么。', deliverable: '一页任务拆解表' },
-      { id: 't2', label: '按教程建立提示词模板和正例', minutes: 40, skill: 'prompt', xp: 55, tier: '进阶', detail: '用「角色 / 输入 / 规则 / 输出格式」四段式写模板，并附 1 个满分正例和 1 个典型反例，让模型知道边界在哪。', deliverable: '可直接复制的提示词模板 v1' },
-      { id: 't3', label: '用 10 组输入测试并记录失败模式', minutes: 45, skill: 'eval', xp: 60, tier: '实战', detail: '准备 10 组输入，其中至少 3 组是脏数据（缺字段、超长、含歧义）。逐组跑，记录失败类型而不是只记录「不好用」。', deliverable: '10 行测试记录 + 失败模式归类' },
-      { id: 't4', label: '按失败模式迭代到模板 v2', minutes: 35, skill: 'prompt', xp: 55, tier: '进阶', detail: '针对出现频次最高的两类失败，各加一条显式约束或一个反例，再跑一遍原来失败的输入。', deliverable: '模板 v2 与前后对比说明' },
-      { id: 't5', label: '写一份 6 项人工检查表', minutes: 25, skill: 'eval', xp: 45, tier: '基础', detail: '把「人必须看一眼」的地方固化成 6 个是否题，例如事实是否有出处、数字是否可核对、语气是否符合品牌。', deliverable: '一张交付前检查表' },
+      { id: 't1', label: '拆解一个高频任务的输入、规则与输出', minutes: 30, skill: 'workflow', xp: 45, tier: '基础', detail: '挑一个你本周重复做过 3 次以上的任务，写成三栏：输入是什么、中间有哪些硬规则、输出验收标准是什么。', deliverable: '一页任务拆解表：输入、硬规则、验收标准三栏写满', termIds: ['workflow'], links: [{ label: '术语 · 工作流', href: 'term:workflow' }, { label: '教程 · 扣子 Coze', href: 'agent:coze' }] },
+      { id: 't2', label: '按教程建立提示词模板和正例', minutes: 40, skill: 'prompt', xp: 55, tier: '进阶', detail: '用「角色 / 输入 / 规则 / 输出格式」四段式写模板，并附 1 个满分正例和 1 个典型反例，让模型知道边界在哪。', deliverable: '可直接复制的提示词模板 v1', termIds: ['prompt'], agentIds: ['coze', 'yuanqi'], links: [{ label: '扣子上手教程', href: 'agent:coze' }, { label: '降本增效教程', href: '#workflows' }] },
+      { id: 't3', label: '用 10 组输入测试并记录失败模式', minutes: 45, skill: 'eval', xp: 60, tier: '实战', detail: '准备 10 组输入，其中至少 3 组是脏数据（缺字段、超长、含歧义）。逐组跑，记录失败类型而不是只记录「不好用」。', deliverable: '10 行测试记录 + 失败模式归类', termIds: ['prompt', 'context'], links: [{ label: '术语 · 提示词', href: 'term:prompt' }, { label: '术语 · 上下文窗口', href: 'term:context' }] },
+      { id: 't4', label: '按失败模式迭代到模板 v2', minutes: 35, skill: 'prompt', xp: 55, tier: '进阶', detail: '针对出现频次最高的两类失败，各加一条显式约束或一个反例，再跑一遍原来失败的输入。', deliverable: '模板 v2 与前后对比说明', termIds: ['prompt'], links: [{ label: 'Anthropic 提示词工程指南', href: 'https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview' }, { label: '术语 · 提示词', href: 'term:prompt' }] },
+      { id: 't5', label: '写一份 6 项人工检查表', minutes: 25, skill: 'eval', xp: 45, tier: '基础', detail: '把「人必须看一眼」的地方固化成 6 个是否题，例如事实是否有出处、数字是否可核对、语气是否符合品牌。', deliverable: '一张 6 项交付前人工检查表，逐项写清判断依据', termIds: ['hallucination'], links: [{ label: 'Anthropic 安全护栏', href: 'https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails' }, { label: '术语 · 幻觉', href: 'term:hallucination' }] },
     ],
     project: '阶段作品：一个经过 10 次测试的任务模板',
   },
   {
     id: 'workflow-stage', days: '第 15–30 天', title: '改造工作', subtitle: '交付可衡量的效率结果',
-    codename: 'PIPELINE ONLINE', accent: 'lime',
+    codename: 'PIPELINE ONLINE', accent: 'lime', rank: '进阶',
     brief: '把模板接进真实流程，并且保留人工闸门。没有基线数据的效率提升，都只是感觉。',
     goal: '跑通一条有人工审核的工作流，并有前后对照数据。',
     checkpoint: '通关判定：拿出至少一周的基线数据和 5 次灰度记录，能算出净节省工时。',
     outcomes: ['会做流程基线与风险分级', '能搭一条带人工审核的最小工作流', '有一份可对外演示的前后对照数据'],
-    resources: [{ label: '降本增效 · 五步教程', href: '#workflows' }, { label: 'ROI 测算工具', href: '#workflows' }, { label: '装备库 · 自动化编排', href: '#gear' }],
+    resources: [
+      { label: '降本增效 · 五步教程', href: '#workflows' },
+      { label: '装备库 · 自动化编排', href: '#gear' },
+      { label: 'n8n · 官方文档', href: 'https://docs.n8n.io', kind: 'external' },
+    ],
     tasks: [
-      { id: 'w1', label: '完成流程基线与风险分级', minutes: 45, skill: 'workflow', xp: 60, tier: '实战', detail: '连续记录一周：任务量、单次耗时、返工率。同时按「出错代价」把环节分成高/中/低风险，高风险环节一律保留人工。', deliverable: '基线数据表 + 风险分级图' },
-      { id: 'w2', label: '搭建最小工作流并建立 20 道测试题', minutes: 90, skill: 'workflow', xp: 80, tier: '实战', detail: '只自动化中低风险环节，串起「输入 → 模板 → 人工审核 → 输出」。准备 20 道覆盖正常与异常的测试题作为回归集。', deliverable: '可运行的最小工作流 + 20 题回归集' },
-      { id: 'w3', label: '灰度运行 5 次，记录节省时间和错误', minutes: 60, skill: 'eval', xp: 70, tier: '实战', detail: '每次灰度都记录：实际耗时、人工修改量、错误类型。不要只记成功的那几次，失败样本更值钱。', deliverable: '5 次灰度运行日志' },
-      { id: 'w4', label: '用 ROI 工具算净值并写结论', minutes: 30, skill: 'business', xp: 55, tier: '进阶', detail: '把真实数字填进本页 ROI 计算器，注意扣除工具订阅成本。净值为负就诚实地写「暂不放大」。', deliverable: '一页 ROI 结论，含放大/暂停建议' },
-      { id: 'w5', label: '做一次 5 分钟流程演示', minutes: 40, skill: 'stack', xp: 65, tier: '进阶', detail: '录一段屏：展示原始流程耗时、新流程耗时、人工闸门在哪、出错时怎么回滚。给同事看，收集 3 条质疑。', deliverable: '演示录屏 + 3 条质疑与回应' },
+      { id: 'w1', label: '完成流程基线与风险分级', minutes: 45, skill: 'workflow', xp: 60, tier: '实战', detail: '连续记录一周：任务量、单次耗时、返工率。同时按「出错代价」把环节分成高/中/低风险，高风险环节一律保留人工。', deliverable: '基线数据表 + 风险分级图', termIds: ['workflow'], agentIds: ['dingtalk'], links: [{ label: '教程 · 钉钉 AI 助理', href: 'agent:dingtalk' }, { label: '术语 · 工作流', href: 'term:workflow' }] },
+      { id: 'w2', label: '搭建最小工作流并建立 20 道测试题', minutes: 90, skill: 'workflow', xp: 80, tier: '实战', detail: '只自动化中低风险环节，串起「输入 → 模板 → 人工审核 → 输出」。准备 20 道覆盖正常与异常的测试题作为回归集。', deliverable: '可运行的最小工作流 + 20 题回归集', termIds: ['workflow', 'agent'], agentIds: ['dify', 'n8n'], links: [{ label: 'Dify 教程', href: 'agent:dify' }, { label: 'n8n 教程', href: 'agent:n8n' }] },
+      { id: 'w3', label: '灰度运行 5 次，记录节省时间和错误', minutes: 60, skill: 'eval', xp: 70, tier: '实战', detail: '每次灰度都记录：实际耗时、人工修改量、错误类型。不要只记成功的那几次，失败样本更值钱。', deliverable: '5 次灰度运行日志', termIds: ['workflow'], links: [{ label: '术语 · 工作流', href: 'term:workflow' }, { label: '教程 · Dify', href: 'agent:dify' }] },
+      { id: 'w4', label: '用 ROI 工具算净值并写结论', minutes: 30, skill: 'business', xp: 55, tier: '进阶', detail: '把真实数字填进本页 ROI 计算器，注意扣除工具订阅成本。净值为负就诚实地写「暂不放大」。', deliverable: '一页 ROI 结论，含放大/暂停建议', links: [{ label: 'ROI 计算器', href: '#workflows' }] },
+      { id: 'w5', label: '做一次 5 分钟流程演示', minutes: 40, skill: 'stack', xp: 65, tier: '进阶', detail: '录一段屏：展示原始流程耗时、新流程耗时、人工闸门在哪、出错时怎么回滚。给同事看，收集 3 条质疑。', deliverable: '演示录屏 + 3 条质疑与回应', agentIds: ['workbuddy'], links: [{ label: 'WorkBuddy 教程', href: 'agent:workbuddy' }] },
     ],
     project: '阶段作品：一套可演示的 AI 工作流',
   },
   {
-    id: 'business', days: '第 31–60 天', title: '验证商业', subtitle: '先验证付费，再扩大投入',
-    codename: 'MARKET SIGNAL', accent: 'amber',
+    id: 'agents', days: '第 31–45 天', title: '玩转智能体', subtitle: '国内外主流 Agent 上手',
+    codename: 'AGENT ZOO', accent: 'cyan', rank: '进阶',
+    brief: '这一阶段不讲概念，只做一件事：把主流智能体一个个真的跑通，跑完留下轨迹。跑过 6 个，你就知道该用哪个了。',
+    goal: '国内外各跑通至少 2 个智能体，并能用一句话说清每个的适用边界。',
+    checkpoint: '通关判定：给出 6 个智能体的「适合谁 / 不适合谁」对照表，并说明你的场景该选哪个。',
+    outcomes: ['跑通至少一个国内可视化平台智能体', '跑通至少一个国外终端编码智能体', '能自己判断一个任务该不该用智能体'],
+    resources: [
+      { label: '智能体教程 · 全部 20 个', href: '#agents' },
+      { label: '装备库 · 智能体框架', href: '#gear' },
+      { label: 'MCP · 官方规范', href: 'https://modelcontextprotocol.io', kind: 'external' },
+    ],
+    tasks: [
+      { id: 'a1', label: '跑通一个国内可视化智能体平台', minutes: 90, skill: 'stack', xp: 80, tier: '实战', detail: '从扣子、腾讯元器、文心智能体里选一个，按教程走完 6 步：建空间 → 写人设 → 挂知识库 → 挂插件 → 测 10 条 → 发布。重点记录插件是否真的被调用。', deliverable: '可分享的智能体链接 + 10 条测试记录', termIds: ['agent', 'prompt', 'rag'], agentIds: ['coze', 'yuanqi', 'wenxin'], links: [{ label: '扣子教程', href: 'agent:coze' }, { label: '元器教程', href: 'agent:yuanqi' }, { label: '文心教程', href: 'agent:wenxin' }] },
+      { id: 'a2', label: '跑通一个国外终端编码智能体', minutes: 90, skill: 'stack', xp: 90, tier: '实战', detail: '从 Claude Code、Codex CLI、Antigravity CLI 里选一个，在真实仓库里做一次跨文件改动。必须写项目规范文件，并逐行审查 diff。', deliverable: '一次经过审查的仓库改动 + 规范文件', termIds: ['agent', 'context'], agentIds: ['claude-code', 'codex-cli', 'antigravity'], links: [{ label: 'Claude Code 教程', href: 'agent:claude-code' }, { label: 'Codex 教程', href: 'agent:codex-cli' }, { label: 'Antigravity 教程', href: 'agent:antigravity' }] },
+      { id: 'a3', label: '搭一个跑在自己机器上的私人助手', minutes: 120, skill: 'stack', xp: 100, tier: '实战', detail: '用 OpenClaw 或 AutoGLM 搭一个常驻助手，接通至少一个聊天渠道，设一个定时任务。必须写清权限边界和哪些操作需要人工确认。', deliverable: '可用的私人助手 + 权限清单 + 定时任务验证', termIds: ['agent', 'mcp'], agentIds: ['openclaw', 'autoglm'], links: [{ label: 'OpenClaw 教程', href: 'agent:openclaw' }, { label: 'AutoGLM 教程', href: 'agent:autoglm' }] },
+      { id: 'a4', label: '用编排平台搭一条带人工闸门的 Agent 工作流', minutes: 90, skill: 'workflow', xp: 90, tier: '实战', detail: '用 Dify 或 n8n，把「触发 → AI 处理 → 人工审核 → 写回」串起来。高风险分支必须走到人工节点，且要验证一次失败时能收到告警。', deliverable: '可运行工作流 + 失败告警验证', termIds: ['workflow', 'agent'], agentIds: ['dify', 'n8n'], links: [{ label: 'Dify 教程', href: 'agent:dify' }, { label: 'n8n 教程', href: 'agent:n8n' }] },
+      { id: 'a5', label: '给智能体接 MCP 工具并做权限最小化', minutes: 60, skill: 'stack', xp: 85, tier: '进阶', detail: '给任意一个支持 MCP 的 Agent 接一个工具，然后写一份权限审查表：它能读什么、能写什么、哪些操作必须审批。', deliverable: 'MCP 配置 + 权限审查表', termIds: ['mcp', 'agent'], links: [{ label: 'MCP 官方规范', href: 'https://modelcontextprotocol.io', kind: 'external' }, { label: 'MCP 服务器列表', href: 'https://github.com/modelcontextprotocol/servers', kind: 'external' }] },
+      { id: 'a6', label: '用代码框架写一个可控的智能体', minutes: 120, skill: 'stack', xp: 110, tier: '实战', detail: '从 LangGraph、CrewAI、OpenAI Agents SDK 里选一个，写一个带步数上限和人工中断点的 Agent。必须验证步数上限真的能拦住死循环。', deliverable: '可运行脚本 + 完整轨迹日志', termIds: ['agent', 'workflow'], agentIds: ['langgraph', 'crewai', 'openai-agents'], links: [{ label: 'LangGraph 教程', href: 'agent:langgraph' }, { label: 'CrewAI 教程', href: 'agent:crewai' }, { label: 'Agents SDK 教程', href: 'agent:openai-agents' }] },
+    ],
+    project: '阶段作品：6 个智能体的适用边界对照表 + 一条自己搭的 Agent 链路',
+  },
+  {
+    id: 'eval', days: '第 46–60 天', title: '评测与治理', subtitle: '让它敢上生产',
+    codename: 'TRUTH ENGINE', accent: 'amber', rank: '精通',
+    brief: 'Demo 跑通和能上生产之间隔着的，就是这一阶段：评测集、护栏、成本和回滚。没有这些，Demo 永远只是 Demo。',
+    goal: '建立可重复的评测体系，并给系统加上护栏、成本上限和回滚方案。',
+    checkpoint: '通关判定：换一次模型或改一次提示词后，你能在 10 分钟内说出「变好了还是变差了」，并给出数字。',
+    outcomes: ['有 30 题回归集和写死的评分口径', '给系统加了输入输出护栏和步数上限', '算得清每月真实成本，并有回滚方案'],
+    resources: [
+      { label: '装备库 · 评测治理', href: '#gear' },
+      { label: 'LangSmith · 观测与评估', href: 'https://www.langchain.com/langsmith', kind: 'external' },
+      { label: 'Anthropic · 减少幻觉', href: 'https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations', kind: 'external' },
+    ],
+    tasks: [
+      { id: 'e1', label: '建 30 题回归集并写死评分口径', minutes: 60, skill: 'eval', xp: 70, tier: '实战', detail: '从真实历史输入里抽 30 条，覆盖正常、边界、信息不足、恶意诱导四类。先写死评分口径再跑分，事后不许改口径。', deliverable: '30 题回归集 + 评分口径文档', termIds: ['hallucination', 'rag'], links: [{ label: 'OpenAI Evals 仓库', href: 'https://github.com/openai/evals' }, { label: '术语 · 检索增强生成', href: 'term:rag' }] },
+      { id: 'e2', label: '跑一次双模型对比并出结论', minutes: 60, skill: 'eval', xp: 85, tier: '实战', detail: '用同一份回归集跑两个模型，按写死的口径打分。结论要包含「在什么任务上谁更好」，而不是只给一个总分。', deliverable: '双模型对比报告 + 选型结论', termIds: ['llm', 'token'], agentIds: ['bailian'], links: [{ label: '百炼教程', href: 'agent:bailian' }] },
+      { id: 'e3', label: '给系统加护栏：输入过滤、输出检查、步数上限', minutes: 75, skill: 'eval', xp: 90, tier: '实战', detail: '三层都要有：进模型前拦高风险输入、出模型后检查格式和敏感信息、Agent 层面设最大步数。逐层验证每一层真的生效。', deliverable: '三层护栏实现 + 逐层验证记录', termIds: ['agent', 'hallucination'], agentIds: ['langgraph', 'openai-agents'], links: [{ label: 'LangGraph 教程', href: 'agent:langgraph' }] },
+      { id: 'e4', label: '做一次成本核算并优化', minutes: 45, skill: 'business', xp: 80, tier: '进阶', detail: '算出单任务成本和月度总成本，再做两件事：简单任务路由到便宜模型、给调用设上限。优化后重新算一遍对比。', deliverable: '优化前后成本对比表', termIds: ['token'], agentIds: ['n8n', 'crewai'], links: [{ label: '教程 · n8n', href: 'agent:n8n' }, { label: '教程 · CrewAI', href: 'agent:crewai' }, { label: '术语 · Token', href: 'term:token' }] },
+      { id: 'e5', label: '写上线前检查清单和回滚方案', minutes: 45, skill: 'eval', xp: 75, tier: '进阶', detail: '清单至少覆盖：评测是否达标、护栏是否生效、成本上限是否设好、失败时怎么回滚、谁负责值班。回滚方案要真的演练一次。', deliverable: '上线检查清单 + 回滚演练记录', termIds: ['workflow', 'agent'], links: [{ label: '教程 · LangGraph', href: 'agent:langgraph' }, { label: '术语 · 智能体', href: 'term:agent' }] },
+    ],
+    project: '阶段作品：一套可复用的评测与治理方案',
+  },
+  {
+    id: 'business', days: '第 61–90 天', title: '验证商业', subtitle: '先验证付费，再扩大投入',
+    codename: 'MARKET SIGNAL', accent: 'magenta', rank: '大神',
     brief: '先卖出去，再谈规模化。这一阶段唯一的成功标准是：有人愿意为一个小交付物付钱或签试点。',
     goal: '完成 10 次客户访谈，获得一次真实试点反馈；未验证时不囤货、不开发大系统。',
     checkpoint: '通关判定：拿到 1 份书面试点反馈（哪怕是否定的），并据此决定继续或停止。',
     outcomes: ['能写出可量化的小交付物定义', '有一份含报价区间的服务说明', '有 10 次访谈的真实阻力记录'],
-    resources: [{ label: 'AI 变现 · 三条路线', href: '#monetization' }, { label: '公开案例拆解', href: '#workflows' }],
+    resources: [
+      { label: 'AI 变现 · 三条路线', href: '#monetization' },
+      { label: '公开案例拆解', href: '#workflows' },
+      { label: 'Perplexity · 做调研', href: 'agent:perplexity' },
+    ],
     tasks: [
-      { id: 'b1', label: '选择一个细分客户与可量化交付物', minutes: 40, skill: 'business', xp: 60, tier: '进阶', detail: '客户要具体到「哪类公司、哪个岗位、哪个场景」，交付物要能被验收，例如「3 条带出处的渠道内容」而不是「内容运营服务」。', deliverable: '一句话客户画像 + 交付物定义' },
-      { id: 'b2', label: '用公开或脱敏资料完成样品与报价单', minutes: 90, skill: 'business', xp: 80, tier: '实战', detail: '样品必须用公开或已脱敏资料制作，绝不使用客户未授权数据。报价给出区间并写明包含几轮修改。', deliverable: '1 份样品 + 1 页报价单' },
-      { id: 'b3', label: '进行 10 次访谈并复盘付费阻力', minutes: 120, skill: 'business', xp: 90, tier: '实战', detail: '每次访谈只问三件事：现在怎么做的、最痛的一步是什么、上次为类似东西花过多少钱。记录原话，不要替客户总结。', deliverable: '10 份访谈记录 + 阻力排序' },
-      { id: 'b4', label: '发出 5 份试点邀约并跟进', minutes: 50, skill: 'business', xp: 65, tier: '实战', detail: '用变现路线里的邀约话术改写，明确试点范围、周期、验收人和退出条件。被拒绝也记录原因。', deliverable: '5 份邀约与回复台账' },
-      { id: 'b5', label: '完成一次试点复盘与去留决策', minutes: 60, skill: 'business', xp: 75, tier: '实战', detail: '复盘交付工时、客户实际使用率、修改轮次。算清真实时薪，再决定放大、改方向还是停止。', deliverable: '阶段作品的前身：试点复盘与决策书' },
+      { id: 'b1', label: '选择一个细分客户与可量化交付物', minutes: 40, skill: 'business', xp: 60, tier: '进阶', detail: '客户要具体到「哪类公司、哪个岗位、哪个场景」，交付物要能被验收，例如「3 条带出处的渠道内容」而不是「内容运营服务」。', deliverable: '一句话客户画像 + 交付物定义', agentIds: ['perplexity'], links: [{ label: 'Perplexity 教程', href: 'agent:perplexity' }] },
+      { id: 'b2', label: '用公开或脱敏资料完成样品与报价单', minutes: 90, skill: 'business', xp: 80, tier: '实战', detail: '样品必须用公开或已脱敏资料制作，绝不使用客户未授权数据。报价给出区间并写明包含几轮修改。', deliverable: '1 份样品 + 1 页报价单', agentIds: ['workbuddy'], links: [{ label: 'WorkBuddy 教程', href: 'agent:workbuddy' }] },
+      { id: 'b3', label: '进行 10 次访谈并复盘付费阻力', minutes: 120, skill: 'business', xp: 90, tier: '实战', detail: '每次访谈只问三件事：现在怎么做的、最痛的一步是什么、上次为类似东西花过多少钱。记录原话，不要替客户总结。', deliverable: '10 份访谈记录 + 阻力排序', links: [{ label: 'The Mom Test 访谈法', href: 'https://www.momtestbook.com/' }, { label: '板块 · AI 变现', href: '#monetization' }] },
+      { id: 'b4', label: '发出 5 份试点邀约并跟进', minutes: 50, skill: 'business', xp: 65, tier: '实战', detail: '用变现路线里的邀约话术改写，明确试点范围、周期、验收人和退出条件。被拒绝也记录原因。', deliverable: '5 份邀约与回复台账', links: [{ label: 'AI 变现路线', href: '#monetization' }] },
+      { id: 'b5', label: '完成一次试点复盘与去留决策', minutes: 60, skill: 'business', xp: 75, tier: '实战', detail: '复盘交付工时、客户实际使用率、修改轮次。算清真实时薪，再决定放大、改方向还是停止。', deliverable: '阶段作品的前身：试点复盘与决策书', links: [{ label: '板块 · AI 变现', href: '#monetization' }, { label: '板块 · 段位考核', href: '#rank' }] },
     ],
     project: '阶段作品：一份真实客户验证报告',
   },
@@ -423,6 +556,7 @@ export const gearItems: GearItem[] = [
     stack: ['四段式提示词', '输出格式约束', '人工检查表'],
     alternative: '同一任务至少备选一家，避免单点依赖与限流断供',
     caution: '默认不联网、不记得上次对话；涉及事实与数字必须回到原始信源核对。',
+    links: [{'label': 'ChatGPT', 'href': 'https://chatgpt.com', 'kind': 'external'}, {'label': 'Claude', 'href': 'https://claude.ai', 'kind': 'external'}, {'label': '智谱清言', 'href': 'https://chatglm.cn', 'kind': 'external'}],
   },
   {
     id: 'reasoning', name: '推理增强模型', vendor: 'REASONING', category: '对话模型', accent: 'cyan',
@@ -434,6 +568,7 @@ export const gearItems: GearItem[] = [
     stack: ['分步提问', '中间结果核验', '预算上限'],
     alternative: '先用通用模型跑，失败样本再升级到推理模型',
     caution: '推理过程看起来严谨不等于结论正确，关键数字仍需独立验算。',
+    links: [{'label': 'OpenAI · 推理模型', 'href': 'https://platform.openai.com/docs/guides/reasoning', 'kind': 'external'}, {'label': 'DeepSeek', 'href': 'https://chat.deepseek.com', 'kind': 'external'}],
   },
   {
     id: 'rag-stack', name: '知识库检索套件', vendor: 'RAG STACK', category: '检索知识库', accent: 'magenta',
@@ -445,6 +580,7 @@ export const gearItems: GearItem[] = [
     stack: ['文档切块', '向量检索', '引用回链', '答案评测集'],
     alternative: '资料少于 50 页时，长上下文直接塞入往往更划算',
     caution: '必须强制输出引用位置，否则无法区分「检索到了」和「模型编的」。',
+    links: [{'label': 'Dify · 知识库', 'href': 'https://docs.dify.ai/zh-hans/guides/knowledge-base', 'kind': 'external'}, {'label': '站内 · Dify 教程', 'href': 'agent:dify'}],
   },
   {
     id: 'doc-parse', name: '文档解析与切块', vendor: 'DOC INGEST', category: '检索知识库', accent: 'magenta',
@@ -456,6 +592,7 @@ export const gearItems: GearItem[] = [
     stack: ['版面识别', '表格还原', '分块策略'],
     alternative: '少量文档人工整理成 Markdown，比调解析器更快',
     caution: '扫描件与手写体错误率高，入库前必须抽样人工校对。',
+    links: [{'label': 'Unstructured · 文档解析', 'href': 'https://docs.unstructured.io', 'kind': 'external'}, {'label': 'MinerU · PDF 解析', 'href': 'https://github.com/opendatalab/MinerU', 'kind': 'external'}],
   },
   {
     id: 'workflow-engine', name: '可视化编排引擎', vendor: 'FLOW ENGINE', category: '自动化编排', accent: 'lime',
@@ -467,6 +604,7 @@ export const gearItems: GearItem[] = [
     stack: ['触发器', '条件分支', '人工审核节点', '日志与重试'],
     alternative: '流程只有两步时，一个脚本比一个平台更可靠',
     caution: '务必设置执行上限与失败告警，否则一次循环失控会烧掉整月额度。',
+    links: [{'label': 'n8n · 官网', 'href': 'https://n8n.io', 'kind': 'external'}, {'label': 'Dify · 工作流', 'href': 'https://docs.dify.ai/zh-hans/guides/workflow', 'kind': 'external'}, {'label': '站内 · n8n 教程', 'href': 'agent:n8n'}],
   },
   {
     id: 'agent-framework', name: '智能体框架', vendor: 'AGENT KIT', category: '自动化编排', accent: 'lime',
@@ -478,6 +616,7 @@ export const gearItems: GearItem[] = [
     stack: ['工具白名单', '步数上限', '沙箱执行', '轨迹回放'],
     alternative: '流程固定就别用智能体，写死的流水线更便宜更稳',
     caution: '任何写操作、付款、发送外部消息的工具都要人工确认，不要给无人值守权限。',
+    links: [{'label': 'LangGraph', 'href': 'https://www.langchain.com/langgraph', 'kind': 'external'}, {'label': 'CrewAI', 'href': 'https://www.crewai.com', 'kind': 'external'}, {'label': 'OpenAI Agents SDK', 'href': 'https://openai.github.io/openai-agents-python/', 'kind': 'external'}],
   },
   {
     id: 'code-copilot', name: '编码助手', vendor: 'CODE PILOT', category: '编码助手', accent: 'cyan',
@@ -489,6 +628,7 @@ export const gearItems: GearItem[] = [
     stack: ['仓库上下文', '测试先行', '差异审查'],
     alternative: '小改动直接用对话模型贴代码，成本更低',
     caution: '生成代码必须过测试与人工评审，依赖与许可证要单独确认。',
+    links: [{'label': 'Claude Code', 'href': 'https://claude.com/product/claude-code', 'kind': 'external'}, {'label': 'Cursor', 'href': 'https://cursor.com', 'kind': 'external'}, {'label': 'GitHub Copilot', 'href': 'https://github.com/features/copilot', 'kind': 'external'}],
   },
   {
     id: 'eval-kit', name: '评测与回归集', vendor: 'EVAL KIT', category: '评测治理', accent: 'amber',
@@ -500,6 +640,7 @@ export const gearItems: GearItem[] = [
     stack: ['固定输入集', '打分口径', '失败样本库'],
     alternative: '人工双盲对比 10 条，也比拍脑袋强',
     caution: '评分口径要先写死再跑分，否则容易事后挑对自己有利的指标。',
+    links: [{'label': 'LangSmith · 评估', 'href': 'https://www.langchain.com/langsmith', 'kind': 'external'}, {'label': 'promptfoo · 开源评测', 'href': 'https://www.promptfoo.dev', 'kind': 'external'}],
   },
   {
     id: 'guardrail', name: '权限与审计', vendor: 'GUARDRAIL', category: '评测治理', accent: 'amber',
@@ -511,6 +652,7 @@ export const gearItems: GearItem[] = [
     stack: ['数据脱敏', '输出过滤', '操作日志', '人工闸门'],
     alternative: '最小可行版本：敏感字段不进模型 + 全量人工复核',
     caution: '日志本身可能含敏感数据，留存周期与访问权限要一并规定。',
+    links: [{'label': 'Anthropic · 安全护栏', 'href': 'https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails', 'kind': 'external'}, {'label': 'OWASP · LLM 风险清单', 'href': 'https://genai.owasp.org/llm-top-10/', 'kind': 'external'}],
   },
   {
     id: 'image-gen', name: '图像生成', vendor: 'VISUAL GEN', category: '多模态创作', accent: 'magenta',
@@ -522,6 +664,7 @@ export const gearItems: GearItem[] = [
     stack: ['风格参考', '构图控制', '局部重绘'],
     alternative: '有真实产品图时，实拍 + 修图比生成更可信',
     caution: '不要生成可识别的真实人物形象用于商业宣传，授权与合规风险由使用方承担。',
+    links: [{'label': '即梦 AI', 'href': 'https://jimeng.jianying.com', 'kind': 'external'}, {'label': 'Midjourney', 'href': 'https://www.midjourney.com', 'kind': 'external'}],
   },
   {
     id: 'video-gen', name: '视频与配音', vendor: 'MOTION GEN', category: '多模态创作', accent: 'magenta',
@@ -533,6 +676,7 @@ export const gearItems: GearItem[] = [
     stack: ['分镜脚本', '首尾帧控制', '配音对齐'],
     alternative: '静态图 + 剪辑动效，成本可控且可控性更高',
     caution: '合成音视频用于对外传播时需按平台要求标注，避免误导。',
+    links: [{'label': '可灵 AI', 'href': 'https://klingai.kuaishou.com', 'kind': 'external'}, {'label': 'Runway', 'href': 'https://runwayml.com', 'kind': 'external'}],
   },
   {
     id: 'local-runtime', name: '本地推理运行时', vendor: 'LOCAL RUNTIME', category: '编码助手', accent: 'lime',
@@ -544,5 +688,6 @@ export const gearItems: GearItem[] = [
     stack: ['量化权重', '显存预算', '批处理队列'],
     alternative: '先做数据脱敏再调云端 API，通常更省事',
     caution: '开源权重的许可证各不相同，商用前逐个确认授权条款。',
+    links: [{'label': 'Ollama', 'href': 'https://ollama.com', 'kind': 'external'}, {'label': 'vLLM', 'href': 'https://docs.vllm.ai', 'kind': 'external'}, {'label': 'llama.cpp', 'href': 'https://github.com/ggml-org/llama.cpp', 'kind': 'external'}],
   },
 ];

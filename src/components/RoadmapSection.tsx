@@ -1,20 +1,40 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Award, Check, CheckCircle2, Circle, Clock3, Crosshair, Flag, Lock, RotateCcw, Shuffle, Sparkles, Target, Zap } from 'lucide-react';
-import { achievements, rankTiers, skillAxes } from '../data/content';
+import { ArrowRight, Award, Check, CheckCircle2, Circle, Clock3, Crosshair, Flag, Lock, PackageCheck, RotateCcw, Shuffle, Sparkles, Target, Zap } from 'lucide-react';
+import { achievements, skillAxes } from '../data/content';
+import { rankTiers } from '../data/ranks';
+import { agentGuides } from '../data/agents';
 import { SkillRadar } from './SkillRadar';
-import type { RoadmapStage, SkillKey } from '../types';
+import { LinkChips } from './LinkChips';
+import type { JumpLink, RankTier, RoadmapStage, SkillKey } from '../types';
 
 interface RoadmapSectionProps {
   stages: RoadmapStage[];
   completedTasks: string[];
+  deliveredProjects: string[];
+  readAgents: string[];
   onToggleTask: (id: string) => void;
+  onToggleProject: (stageId: string) => void;
   onReset: () => void;
   onNotify?: (message: string) => void;
+  onJump: (href: string) => void;
+  onOpenRank: () => void;
 }
 
 const emptySkills = (): Record<SkillKey, number> => ({ concept: 0, prompt: 0, workflow: 0, eval: 0, business: 0, stack: 0 });
 
-export function RoadmapSection({ stages, completedTasks, onToggleTask, onReset, onNotify }: RoadmapSectionProps) {
+/** 统计已完成的「实战」档任务数 */
+function countPractice(stages: RoadmapStage[], doneSet: Set<string>): number {
+  let count = 0;
+  for (const stage of stages) for (const task of stage.tasks) if (task.tier === '实战' && doneSet.has(task.id)) count += 1;
+  return count;
+}
+
+/** 统计已通关阶段数 */
+function countClearedStages(stages: RoadmapStage[], doneSet: Set<string>): number {
+  return stages.filter((stage) => stage.tasks.every((task) => doneSet.has(task.id))).length;
+}
+
+export function RoadmapSection({ stages, completedTasks, deliveredProjects, readAgents, onToggleTask, onToggleProject, onReset, onNotify, onJump, onOpenRank }: RoadmapSectionProps) {
   const [activeId, setActiveId] = useState(stages[0].id);
   const [hoveredTask, setHoveredTask] = useState<string | null>(null);
   const [pinnedTask, setPinnedTask] = useState<string | null>(null);
@@ -24,9 +44,10 @@ export function RoadmapSection({ stages, completedTasks, onToggleTask, onReset, 
   const allTasks = useMemo(() => stages.flatMap((stage) => stage.tasks), [stages]);
   const totalTasks = allTasks.length;
   const doneSet = useMemo(() => new Set(completedTasks), [completedTasks]);
+  const projectSet = useMemo(() => new Set(deliveredProjects), [deliveredProjects]);
   const progress = Math.round((completedTasks.length / totalTasks) * 100);
 
-  const { xp, minutes, skillValues } = useMemo(() => {
+  const { taskXp, minutes, skillValues } = useMemo(() => {
     const totals = emptySkills();
     const earned = emptySkills();
     let totalXp = 0;
@@ -41,20 +62,50 @@ export function RoadmapSection({ stages, completedTasks, onToggleTask, onReset, 
     }
     const values = emptySkills();
     for (const axis of skillAxes) values[axis.key] = totals[axis.key] ? earned[axis.key] / totals[axis.key] : 0;
-    return { xp: totalXp, minutes: totalMinutes, skillValues: values };
+    return { taskXp: totalXp, minutes: totalMinutes, skillValues: values };
   }, [allTasks, doneSet]);
 
-  const rankIndex = rankTiers.reduce((best, tier, index) => (xp >= tier.min ? index : best), 0);
-  const rank = rankTiers[rankIndex];
-  const nextRank = rankTiers[rankIndex + 1];
-  const rankProgress = nextRank ? Math.round(((xp - rank.min) / (nextRank.min - rank.min)) * 100) : 100;
+  const agentXp = useMemo(
+    () => agentGuides.filter((agent) => readAgents.includes(agent.id)).reduce((sum, agent) => sum + agent.xp, 0),
+    [readAgents],
+  );
+  const xp = taskXp + agentXp;
+
+  const practiceDone = useMemo(() => countPractice(stages, doneSet), [stages, doneSet]);
+  const clearedStages = useMemo(() => countClearedStages(stages, doneSet), [stages, doneSet]);
+
+  /** 段位判定：四项门槛全部满足才升级 */
+  const rankState = useMemo(() => {
+    let current: RankTier = rankTiers[0];
+    let next: RankTier | undefined;
+    for (let index = 0; index < rankTiers.length; index += 1) {
+      const tier = rankTiers[index];
+      const stagesOk = tier.requireStages.every((id) => {
+        const stage = stages.find((entry) => entry.id === id);
+        return Boolean(stage && stage.tasks.every((task) => doneSet.has(task.id)));
+      });
+      const ok = xp >= tier.minXp && stagesOk && practiceDone >= tier.requirePractice && projectSet.size >= tier.requireProjects;
+      if (ok) current = tier;
+      else { next = tier; break; }
+    }
+    return { current, next };
+  }, [xp, stages, doneSet, practiceDone, projectSet]);
+
+  const { current: rank, next: nextRank } = rankState;
+  const rankProgress = nextRank ? Math.min(100, Math.round(((xp - rank.minXp) / (nextRank.minXp - rank.minXp)) * 100)) : 100;
 
   const unlocked = useMemo(() => new Set(achievements.filter((item) => {
     if (item.kind === 'count') return completedTasks.length >= item.threshold;
     if (item.kind === 'all') return completedTasks.length === totalTasks;
+    if (item.kind === 'agent') return readAgents.length >= item.threshold;
+    if (item.kind === 'agent-region') {
+      const regions = new Set(agentGuides.filter((agent) => readAgents.includes(agent.id)).map((agent) => agent.region));
+      return regions.size >= item.threshold;
+    }
+    if (item.kind === 'project') return projectSet.size >= item.threshold;
     const stage = stages.find((entry) => entry.id === item.stageId);
     return Boolean(stage && stage.tasks.every((task) => doneSet.has(task.id)));
-  }).map((item) => item.id)), [completedTasks.length, totalTasks, stages, doneSet]);
+  }).map((item) => item.id)), [completedTasks.length, totalTasks, stages, doneSet, readAgents, projectSet]);
 
   const stageProgress = (stage: RoadmapStage) => {
     const done = stage.tasks.filter((task) => doneSet.has(task.id)).length;
@@ -70,7 +121,7 @@ export function RoadmapSection({ stages, completedTasks, onToggleTask, onReset, 
     const task = allTasks.find((entry) => entry.id === taskId);
     const stage = stages.find((entry) => entry.tasks.some((entryTask) => entryTask.id === taskId));
     const stageWillClear = stage ? stage.tasks.every((entry) => entry.id === taskId || doneSet.has(entry.id)) : false;
-    if (stageWillClear) onNotify?.(`阶段通关：${stage?.title} · 成就已解锁`);
+    if (stageWillClear) onNotify?.(`阶段通关：${stage?.title} · 去验收阶段作品`);
     else onNotify?.(`任务完成 +${task?.xp ?? 0} XP`);
   };
 
@@ -90,34 +141,44 @@ export function RoadmapSection({ stages, completedTasks, onToggleTask, onReset, 
 
   const activeProgress = stageProgress(active);
   const openTaskId = hoveredTask ?? pinnedTask;
+  const activeProjectDelivered = projectSet.has(active.id);
+  const activeStageCleared = activeProgress.done === activeProgress.total;
+
+  /** 把任务的 termIds / agentIds 转成可点击的链接 */
+  const taskLinks = (task: RoadmapStage['tasks'][number]): JumpLink[] => {
+    const links: JumpLink[] = [...(task.links ?? [])];
+    for (const termId of task.termIds ?? []) links.push({ label: `术语 · ${termId}`, href: `term:${termId}` });
+    for (const agentId of task.agentIds ?? []) links.push({ label: `教程 · ${agentId}`, href: `agent:${agentId}` });
+    return links;
+  };
 
   return (
     <section className="content-section roadmap-section section-shell reveal" id="roadmap">
       <div className="section-heading split-heading">
         <div>
-          <div className="eyebrow"><span>06</span>系统学习路径</div>
+          <div className="eyebrow"><span>09</span>系统学习路径</div>
           <h2 className="glitch-heading" data-text="不从收藏开始，从完成开始。">不从收藏开始，<br />从完成开始。</h2>
         </div>
         <div className="section-heading-aside">
-          <p>60 天、四个阶段、20 个可验收任务。每完成一项都会点亮能力雷达、累积 XP 并解锁成就，进度只保存在你的浏览器里。</p>
+          <p>90 天、六个阶段、{totalTasks} 个可验收任务。每完成一项都会点亮能力雷达、累积 XP 并解锁成就，进度只保存在你的浏览器里。</p>
           <div className="overall-progress"><div><span style={{ width: `${progress}%` }} /></div><strong>{progress}%</strong><small>{completedTasks.length} / {totalTasks} 项</small></div>
         </div>
       </div>
 
       <div className="roadmap-hud">
-        <div className="hud-rank" data-tilt="6">
+        <button type="button" className="hud-rank" data-tilt="6" onClick={onOpenRank} aria-label={`查看段位晋升条件，当前 ${rank.title}`}>
           <span className="hud-rank-code">{rank.code}</span>
           <strong>{rank.title}</strong>
           <div className="hud-rank-bar"><i style={{ width: `${rankProgress}%` }} /></div>
-          <small>{nextRank ? `距 ${nextRank.title} 还差 ${nextRank.min - xp} XP` : '已达最高段位'}</small>
-        </div>
+          <small>{nextRank ? `距 ${nextRank.title} 还差 ${Math.max(0, nextRank.minXp - xp)} XP · 看晋升条件` : '已达最高段位 · 查看考核'}</small>
+        </button>
         <div className="hud-metrics">
-          <div><Zap size={15} /><span>累计 XP</span><strong>{xp}</strong></div>
+          <div><Zap size={15} /><span>累计 XP</span><strong>{xp}<small>任务 {taskXp} + 教程 {agentXp}</small></strong></div>
           <div><Clock3 size={15} /><span>已投入</span><strong>{minutes}<small>min</small></strong></div>
           <div><Award size={15} /><span>成就</span><strong>{unlocked.size}<small>/{achievements.length}</small></strong></div>
-          <div><Target size={15} /><span>当前阶段</span><strong>{activeProgress.percent}<small>%</small></strong></div>
+          <div><Target size={15} /><span>通关阶段</span><strong>{clearedStages}<small>/{stages.length}</small></strong></div>
         </div>
-        <button className="hud-dispatch" onClick={dispatch}><Shuffle size={16} />随机派发一个任务<Crosshair size={15} /></button>
+        <button type="button" className="hud-dispatch" onClick={dispatch}><Shuffle size={16} />随机派发一个任务<Crosshair size={15} /></button>
       </div>
 
       <div className="roadmap-timeline" role="tablist" aria-label="学习阶段">
@@ -139,6 +200,7 @@ export function RoadmapSection({ stages, completedTasks, onToggleTask, onReset, 
                 {done ? <Check size={15} /> : <span>{index + 1}</span>}
               </div>
               <span className="stage-code">{stage.codename}</span>
+              <span className="stage-rank-tag">{stage.rank}</span>
               <span className="stage-days">{stage.days}</span>
               <h3>{stage.title}</h3>
               <p>{stage.subtitle}</p>
@@ -161,8 +223,23 @@ export function RoadmapSection({ stages, completedTasks, onToggleTask, onReset, 
           </div>
           <div className="roadmap-checkpoint"><Crosshair size={15} /><p>{active.checkpoint}</p></div>
           <div className="roadmap-resources">
-            {active.resources.map((resource) => <a key={resource.label} href={resource.href}>{resource.label}<ArrowUpRight size={14} /></a>)}
+            <LinkChips links={active.resources} onJump={onJump} label="延伸资料" />
           </div>
+          <button
+            type="button"
+            className={`project-deliver ${activeProjectDelivered ? 'delivered' : ''} ${activeStageCleared ? 'ready' : ''}`}
+            onClick={() => onToggleProject(active.id)}
+            aria-pressed={activeProjectDelivered}
+          >
+            <PackageCheck size={16} />
+            <span>
+              {activeProjectDelivered
+                ? '阶段作品已验收 · 点击可撤销'
+                : activeStageCleared
+                  ? '任务已全部完成 · 点击验收阶段作品'
+                  : `完成全部 ${activeProgress.total} 个任务后才能验收作品（还差 ${activeProgress.total - activeProgress.done} 个）`}
+            </span>
+          </button>
         </div>
 
         <div className="roadmap-tasks" onMouseLeave={() => setHoveredTask(null)}>
@@ -171,11 +248,16 @@ export function RoadmapSection({ stages, completedTasks, onToggleTask, onReset, 
             const done = doneSet.has(task.id);
             const open = openTaskId === task.id;
             return (
-              <button
+              <div
                 key={task.id}
                 id={`task-${task.id}`}
-                className={`${done ? 'completed' : ''} ${open ? 'open' : ''} ${dispatched === task.id ? 'dispatched' : ''}`}
+                role="button"
+                tabIndex={0}
+                className={`task-row ${done ? 'completed' : ''} ${open ? 'open' : ''} ${dispatched === task.id ? 'dispatched' : ''}`}
                 onClick={() => handleToggle(task.id)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); handleToggle(task.id); }
+                }}
                 onMouseEnter={() => setHoveredTask(task.id)}
                 onFocus={() => setHoveredTask(task.id)}
                 onBlur={() => setHoveredTask(null)}
@@ -191,13 +273,16 @@ export function RoadmapSection({ stages, completedTasks, onToggleTask, onReset, 
                   <span className="task-detail">
                     <span className="task-detail-row"><b>怎么做</b>{task.detail}</span>
                     <span className="task-detail-row"><b>交付物</b>{task.deliverable}</span>
+                    <span className="task-detail-links">
+                      <LinkChips links={taskLinks(task)} onJump={onJump} compact label="相关资料" />
+                    </span>
                     <span className="task-detail-meta">
                       <i>能力维度 · {skillAxes.find((axis) => axis.key === task.skill)?.label}</i>
                       <i>{done ? '已完成，点击可撤销' : '点击左侧圆圈标记完成'}</i>
                     </span>
                   </span>
                 )}
-              </button>
+              </div>
             );
           })}
           <div className="roadmap-next">完成后，再进入下一阶段。跳过的知识，总会在返工时补回来。</div>
@@ -230,7 +315,7 @@ export function RoadmapSection({ stages, completedTasks, onToggleTask, onReset, 
       <div className="roadmap-bottom">
         <p><strong>今天的最小行动：</strong>选一个你本周重复做了 3 次以上的任务，写下它的输入、步骤和验收标准。</p>
         {completedTasks.length > 0 && <button onClick={onReset}><RotateCcw size={14} />重置本地进度</button>}
-        <a className="button button-primary button-small" href="#glossary">从第一个术语开始<ArrowRight size={16} /></a>
+        <a className="button button-primary button-small" href="#agents">从第一个智能体教程开始<ArrowRight size={16} /></a>
       </div>
     </section>
   );
