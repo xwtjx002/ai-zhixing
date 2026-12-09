@@ -1,7 +1,103 @@
 {
-  "generatedAt": "2026-12-08T04:16:02.955Z",
+  "generatedAt": "2026-12-09T11:49:39.907Z",
   "sourceCount": 6,
   "items": [
+    {
+      "id": "94f28cd590f8",
+      "title": "Global models, local rivers: our flood forecasting pilot with the WMO",
+      "summary": "Climate & Sustainability",
+      "source": "Google Research",
+      "url": "https://research.google/blog/global-models-local-rivers-our-flood-forecasting-pilot-with-the-wmo/",
+      "publishedAt": "2026-12-08T22:34:04.000Z",
+      "category": "大模型",
+      "readTime": 2,
+      "why": "这是来自 Google Research 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
+      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
+    },
+    {
+      "id": "7f54199f24ce",
+      "title": "SPECTER3: Embeddings for scientific search and patent retrieval",
+      "summary": "原始信源未提供摘要，请打开原文了解完整内容。",
+      "source": "Hugging Face",
+      "url": "https://huggingface.co/blog/allenai/specter3",
+      "publishedAt": "2026-12-08T20:06:21.000Z",
+      "category": "开源生态",
+      "readTime": 2,
+      "why": "这是来自 Hugging Face 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
+      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
+    },
+    {
+      "id": "32a73805d662",
+      "title": "Scaling a coordinated response to critical vulnerabilities",
+      "summary": "Learn how OpenAI uses Codex to coordinate vulnerability response, assess risks across software products, and test defenses before patches are available.",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/vulnerability-response-with-ai",
+      "publishedAt": "2026-12-08T18:00:00.000Z",
+      "category": "大模型",
+      "readTime": 2,
+      "why": "这是来自 OpenAI 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
+      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
+    },
+    {
+      "id": "f86062a39cd2",
+      "title": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
+      "summary": "Perplexity is extending agents from the cloud to users’ local machines with Perplexity Computer, running NVIDIA accelerated computing and NVIDIA Nemotron open models. Inside NVIDIA, Perplexity’s agent platform helps teams work faster and more accurately by connecting internal knowledge with outside research, from field operations and executive strategy to co",
+      "source": "NVIDIA AI",
+      "url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/",
+      "publishedAt": "2026-12-08T16:12:03.000Z",
+      "category": "行业应用",
+      "readTime": 2,
+      "why": "这是来自 NVIDIA AI 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
+      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
+    },
+    {
+      "id": "00e8920eed20",
+      "title": "Nano Banana 3 brings precise creative control to your images",
+      "summary": "原始信源未提供摘要，请打开原文了解完整内容。",
+      "source": "Google DeepMind",
+      "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+      "publishedAt": "2026-12-08T14:20:38.000Z",
+      "category": "大模型",
+      "readTime": 2,
+      "why": "这是来自 Google DeepMind 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
+      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
+    },
+    {
+      "id": "926ef7e1e573",
+      "title": "AI safety can’t wait—We need bold action now to protect the public",
+      "summary": "AI must remain under human control. Yet in 2026, AI systems have defied instructions, AI-enabled cyberattacks have penetrated and taken down services and experts warn that frontier model capabilities may soon outpace effective human oversight. Put simply, technology is moving faster than our collective ability to keep the public safe. AI’s promise is enormou",
+      "source": "Microsoft AI",
+      "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+      "publishedAt": "2026-12-08T12:00:02.000Z",
+      "category": "安全与政策",
+      "readTime": 2,
+      "why": "这是来自 Microsoft AI 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
+      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
+    },
+    {
+      "id": "cc87b25e8611",
+      "title": "Perplexity builds and secures AI search with Codex and Daybreak",
+      "summary": "See how Perplexity users complete complex tasks with GPT-6 Astra and GPT-6 Sol, while its engineers build software with Codex and Daybreak.",
+      "source": "OpenAI",
+      "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
+      "publishedAt": "2026-12-08T08:00:00.000Z",
+      "category": "行业应用",
+      "readTime": 2,
+      "why": "这是来自 OpenAI 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
+      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
+    },
+    {
+      "id": "9d8294588bf0",
+      "title": "Millennium expands access to OpenAI models and expertise",
+      "summary": "Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue working with the investment firm’s teams.",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/millennium-expands-openai-access",
+      "publishedAt": "2026-12-08T05:00:00.000Z",
+      "category": "大模型",
+      "readTime": 2,
+      "why": "这是来自 OpenAI 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
+      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
+    },
     {
       "id": "gemini-4-hydrogen-neon",
       "title": "Google Cloud 公布 Gemini 4 Hydrogen 与 Neon 的企业智能体实践",
@@ -13,6 +109,18 @@
       "readTime": 4,
       "why": "企业智能体的竞争重点正在从“会不会聊天”转向工具调用、任务成本与生产环境稳定性。",
       "action": "如果你正在搭建智能体，先记录单任务成本、工具调用成功率和人工接管率，再比较模型。"
+    },
+    {
+      "id": "58b934a41ffd",
+      "title": "Post-quantum SSH on the Hub",
+      "summary": "原始信源未提供摘要，请打开原文了解完整内容。",
+      "source": "Hugging Face",
+      "url": "https://huggingface.co/blog/ssh-post-quantum",
+      "publishedAt": "2026-12-08T00:00:00.000Z",
+      "category": "开源生态",
+      "readTime": 2,
+      "why": "这是来自 Hugging Face 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
+      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
     },
     {
       "id": "9dc88386aad0",
@@ -39,6 +147,18 @@
       "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
     },
     {
+      "id": "40bcf391c440",
+      "title": "Harness Adapters for All, Now!",
+      "summary": "原始信源未提供摘要，请打开原文了解完整内容。",
+      "source": "Hugging Face",
+      "url": "https://huggingface.co/blog/harness-adapters-for-all",
+      "publishedAt": "2026-12-07T00:00:00.000Z",
+      "category": "开源生态",
+      "readTime": 2,
+      "why": "这是来自 Hugging Face 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
+      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
+    },
+    {
       "id": "openai-anthropic-cryptography",
       "title": "OpenAI 与 Anthropic 就 AI 辅助密码学研究发表联合声明",
       "summary": "两家公司表示，研究人员在测试未发布模型时发现部分密码学弱点；相关发现不影响 NIST 后量子标准，也不构成对公众的即时威胁。",
@@ -51,6 +171,18 @@
       "action": "企业应盘点关键系统的加密算法与供应商迁移计划，不要因标题恐慌而贸然替换安全设施。"
     },
     {
+      "id": "964880bd9fec",
+      "title": "Commitment tuning: Training reasoning models without annotated rationales",
+      "summary": "General Science",
+      "source": "Google Research",
+      "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+      "publishedAt": "2026-12-04T16:05:00.000Z",
+      "category": "大模型",
+      "readTime": 2,
+      "why": "这是来自 Google Research 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
+      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
+    },
+    {
       "id": "9d2088865661",
       "title": "Expanding AI access for California’s public servants",
       "summary": "Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage. Learn how to request a quote.",
@@ -60,6 +192,18 @@
       "category": "行业应用",
       "readTime": 2,
       "why": "这是来自 OpenAI 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
+      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
+    },
+    {
+      "id": "294380d1fa5d",
+      "title": "Ash: a leading Physical AI model built for the edge",
+      "summary": "原始信源未提供摘要，请打开原文了解完整内容。",
+      "source": "Hugging Face",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+      "publishedAt": "2026-12-04T15:30:06.000Z",
+      "category": "开源生态",
+      "readTime": 2,
+      "why": "这是来自 Hugging Face 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
       "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
     },
     {
@@ -142,150 +286,6 @@
       "url": "https://openai.com/business/customer-stories/intuit",
       "publishedAt": "2026-12-03T14:00:00.000Z",
       "category": "行业应用",
-      "readTime": 2,
-      "why": "这是来自 OpenAI 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
-      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
-    },
-    {
-      "id": "ec02305e0a9f",
-      "title": "How we measure alignment",
-      "summary": "We measure alignment through static evals, monitoring during training and deployment, and adversarial auditing. We explain what each approach can reveal and where it falls short.",
-      "source": "OpenAI",
-      "url": "https://openai.com/index/how-we-measure-alignment",
-      "publishedAt": "2026-12-03T12:00:00.000Z",
-      "category": "大模型",
-      "readTime": 2,
-      "why": "这是来自 OpenAI 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
-      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
-    },
-    {
-      "id": "medgemma-2",
-      "title": "Google Research 发布 MedGemma 2，增加医疗工具调用能力",
-      "summary": "MedGemma 2 提供两种尺寸，支持多模态输入、结构化工具调用与来源引用，面向医疗 AI 开发者。",
-      "source": "Google Research",
-      "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
-      "publishedAt": "2026-12-03T08:00:00.000Z",
-      "category": "大模型",
-      "readTime": 4,
-      "why": "垂直模型正在从问答走向“查询病历、调用计算器、引用指南”等受约束的专业工作流。",
-      "action": "高风险领域必须保留专业验证。官方也明确说明，模型输出不能直接用于诊断、治疗或患者管理决策。"
-    },
-    {
-      "id": "66a22631f353",
-      "title": "Pillsbury is rethinking access to its collective legal knowledge",
-      "summary": "Chief AI Officer Oz Benamram explains how AI could help lawyers draw on the firm’s prior work while keeping legal judgment in their hands.",
-      "source": "OpenAI",
-      "url": "https://openai.com/business/customer-stories/pillsbury",
-      "publishedAt": "2026-12-03T08:00:00.000Z",
-      "category": "行业应用",
-      "readTime": 2,
-      "why": "这是来自 OpenAI 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
-      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
-    },
-    {
-      "id": "4f4cd8230eaa",
-      "title": "‘What Matters Is Doing It’: US Department of Energy’s Darío Gil and NVIDIA’s Ian Buck on Genesis Mission’s First Year",
-      "summary": "In just one year, the U.S. Department of Energy (DOE)’s Genesis Mission has gone from executive order to hundreds of projects ranging from fusion energy to critical materials. Darío Gil, under secretary for science at the U.S. DOE, and Ian Buck, vice president of hyperscale and high-performance computing at NVIDIA, took stock of the Genesis […]",
-      "source": "NVIDIA AI",
-      "url": "https://blogs.nvidia.com/blog/doe-genesis-mission-gtc-dc-26/",
-      "publishedAt": "2026-12-02T21:58:18.000Z",
-      "category": "行业应用",
-      "readTime": 2,
-      "why": "这是来自 NVIDIA AI 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
-      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
-    },
-    {
-      "id": "f2921a416040",
-      "title": "The demand for frontier intelligence",
-      "summary": "OpenAI Economic Research examines how business use of frontier reasoning models is growing and how usage varies across roles and capabilities.",
-      "source": "OpenAI",
-      "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
-      "publishedAt": "2026-12-02T20:00:00.000Z",
-      "category": "大模型",
-      "readTime": 2,
-      "why": "这是来自 OpenAI 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
-      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
-    },
-    {
-      "id": "94e1925493f4",
-      "title": "How Leave a Nest’s CIO caught an outdated slide with his dot",
-      "summary": "The day before a seminar, George Yoshida’s dot spotted an outdated slide. The CIO of Leave a Nest shares how his dot also helps him handle IT requests in Slack.",
-      "source": "OpenAI",
-      "url": "https://openai.com/business/customer-stories/leave-a-nest",
-      "publishedAt": "2026-12-02T20:00:00.000Z",
-      "category": "行业应用",
-      "readTime": 2,
-      "why": "这是来自 OpenAI 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
-      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
-    },
-    {
-      "id": "97eeb16efc6f",
-      "title": "Joint statement on transition to post-quantum cryptography",
-      "summary": "Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle back the U.S. call for faster adoption of NIST’s post-quantum cryptography standards.",
-      "source": "OpenAI",
-      "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
-      "publishedAt": "2026-12-02T08:00:00.000Z",
-      "category": "安全与政策",
-      "readTime": 2,
-      "why": "这是来自 OpenAI 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
-      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
-    },
-    {
-      "id": "bf6d309d265a",
-      "title": "NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines",
-      "summary": "The last few technology waves were digital. The next one is physical, Rev Lebaredian, vice president of physical AI simulation at NVIDIA, said Tuesday at GTC Washington, D.C., where he announced new open models for humanoid robots and navigation, a safety-certified robot chip and a research humanoid built with Agile Robots. “We have to actually […]",
-      "source": "NVIDIA AI",
-      "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
-      "publishedAt": "2026-12-02T01:19:00.000Z",
-      "category": "行业应用",
-      "readTime": 2,
-      "why": "这是来自 NVIDIA AI 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
-      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
-    },
-    {
-      "id": "a7ba952ed867",
-      "title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
-      "summary": "OpenAI and Salesforce expand their partnership to bring sales, marketing, and revenue operations workflows to ChatGPT and dots through the updated plugin.",
-      "source": "OpenAI",
-      "url": "https://openai.com/index/expanding-our-salesforce-partnership",
-      "publishedAt": "2026-12-02T01:05:00.000Z",
-      "category": "智能体",
-      "readTime": 2,
-      "why": "这是来自 OpenAI 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
-      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
-    },
-    {
-      "id": "257bab04e1f6",
-      "title": "How GoDaddy brings OpenAI Daybreak into everyday security work",
-      "summary": "GoDaddy uses OpenAI Daybreak to accelerate code review and vulnerability triage, strengthen red teaming, and integrate security testing into product development.",
-      "source": "OpenAI",
-      "url": "https://openai.com/business/customer-stories/godaddy",
-      "publishedAt": "2026-12-02T00:00:00.000Z",
-      "category": "行业应用",
-      "readTime": 2,
-      "why": "这是来自 OpenAI 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
-      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
-    },
-    {
-      "id": "f9f78bf75028",
-      "title": "Momentic builds software tests that adapt as products change",
-      "summary": "Using GPT-6.2 Sol and GPT-6 Luna, Momentic’s agents test workflows, bug-bash apps, diagnose failures, and more, freeing engineers to build.",
-      "source": "OpenAI",
-      "url": "https://openai.com/business/customer-stories/momentic",
-      "publishedAt": "2026-12-02T00:00:00.000Z",
-      "category": "行业应用",
-      "readTime": 2,
-      "why": "这是来自 OpenAI 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
-      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
-    },
-    {
-      "id": "472e764eb88a",
-      "title": "Bringing dots to more people in ChatGPT",
-      "summary": "Dots are now available with ChatGPT Plus worldwide. Get a proactive assistant that handles everyday tasks, works across your apps, and helps at home and at work.",
-      "source": "OpenAI",
-      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
-      "publishedAt": "2026-12-02T00:00:00.000Z",
-      "category": "大模型",
       "readTime": 2,
       "why": "这是来自 OpenAI 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
       "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"

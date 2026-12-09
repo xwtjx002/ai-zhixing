@@ -1,16 +1,7 @@
 {
-  "generatedAt": "2026-12-08T07:00:46.895Z",
-  "seed": 11,
+  "generatedAt": "2026-12-09T11:49:39.968Z",
+  "seed": 12,
   "entries": [
-    {
-      "id": "kb-agents-md",
-      "title": "给编码智能体写一份项目规范文件",
-      "body": "这是收益最高的一步。写清技术栈、代码风格、测试命令、禁止事项，编码 Agent 每次都会遵守。不写的话，它每次都按自己的习惯写，你要反复纠正。Claude Code 和 Codex 都支持 AGENTS.md，Cursor 用规则文件。",
-      "tag": "方法",
-      "source": "Claude Code 文档",
-      "url": "https://code.claude.com/docs",
-      "date": "2026-12-08"
-    },
     {
       "id": "kb-diff-review",
       "title": "跨文件改动必须逐行看 diff",
@@ -217,19 +208,18 @@
       "source": "Perplexity 帮助中心",
       "url": "https://www.perplexity.ai/hub/help-center",
       "date": "2026-12-08"
+    },
+    {
+      "id": "kb-agents-md",
+      "title": "给编码智能体写一份项目规范文件",
+      "body": "这是收益最高的一步。写清技术栈、代码风格、测试命令、禁止事项，编码 Agent 每次都会遵守。不写的话，它每次都按自己的习惯写，你要反复纠正。Claude Code 和 Codex 都支持 AGENTS.md，Cursor 用规则文件。",
+      "tag": "方法",
+      "source": "Claude Code 文档",
+      "url": "https://code.claude.com/docs",
+      "date": "2026-12-08"
     }
   ],
   "drills": [
-    {
-      "id": "dr-12",
-      "question": "用编码智能体改完代码，测试全绿，可以直接提交吗？",
-      "hint": "测试绿说明没崩，说明没改错吗？",
-      "answer": "不能。必须逐行看 diff，重点看两类：它顺手删掉的代码、它顺手引入的新依赖。测试全绿只说明没崩，不说明没删错。",
-      "ref": {
-        "label": "教程 · Claude Code",
-        "href": "agent:claude-code"
-      }
-    },
     {
       "id": "dr-13",
       "question": "你说「上了 AI 之后快了 3 倍」，别人问你要证据，你拿得出什么？",
@@ -418,6 +408,16 @@
       "ref": {
         "label": "术语 · 幻觉",
         "href": "term:hallucination"
+      }
+    },
+    {
+      "id": "dr-12",
+      "question": "用编码智能体改完代码，测试全绿，可以直接提交吗？",
+      "hint": "测试绿说明没崩，说明没改错吗？",
+      "answer": "不能。必须逐行看 diff，重点看两类：它顺手删掉的代码、它顺手引入的新依赖。测试全绿只说明没崩，不说明没删错。",
+      "ref": {
+        "label": "教程 · Claude Code",
+        "href": "agent:claude-code"
       }
     }
   ]
