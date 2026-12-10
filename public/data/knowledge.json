@@ -1,16 +1,7 @@
 {
-  "generatedAt": "2026-12-09T11:49:39.968Z",
-  "seed": 12,
+  "generatedAt": "2026-12-10T14:42:40.289Z",
+  "seed": 13,
   "entries": [
-    {
-      "id": "kb-diff-review",
-      "title": "跨文件改动必须逐行看 diff",
-      "body": "编码 Agent 跨文件改动时最危险的两件事：顺手删掉它认为没用的代码、顺手引入新依赖。测试全绿只能说明没崩，不能说明没删错。接受改动前把 diff 从头到尾看一遍，重点看删除行和依赖变化。",
-      "tag": "避坑",
-      "source": "GitHub Copilot 文档",
-      "url": "https://docs.github.com/copilot",
-      "date": "2026-12-08"
-    },
     {
       "id": "kb-baseline",
       "title": "没有基线数据的效率提升都只是感觉",
@@ -217,19 +208,18 @@
       "source": "Claude Code 文档",
       "url": "https://code.claude.com/docs",
       "date": "2026-12-08"
+    },
+    {
+      "id": "kb-diff-review",
+      "title": "跨文件改动必须逐行看 diff",
+      "body": "编码 Agent 跨文件改动时最危险的两件事：顺手删掉它认为没用的代码、顺手引入新依赖。测试全绿只能说明没崩，不能说明没删错。接受改动前把 diff 从头到尾看一遍，重点看删除行和依赖变化。",
+      "tag": "避坑",
+      "source": "GitHub Copilot 文档",
+      "url": "https://docs.github.com/copilot",
+      "date": "2026-12-08"
     }
   ],
   "drills": [
-    {
-      "id": "dr-13",
-      "question": "你说「上了 AI 之后快了 3 倍」，别人问你要证据，你拿得出什么？",
-      "hint": "「快了」需要对比。",
-      "answer": "一周原流程的任务量、单次耗时、返工率基线数据；改造后用同一口径再测一周；扣除工具订阅成本算出净值。拿不出基线，「快了 3 倍」就只是感觉。",
-      "ref": {
-        "label": "降本增效 · ROI 计算器",
-        "href": "#workflows"
-      }
-    },
     {
       "id": "dr-14",
       "question": "老板让你做一个「万能 AI 助手」，你该怎么回应？",
@@ -418,6 +408,16 @@
       "ref": {
         "label": "教程 · Claude Code",
         "href": "agent:claude-code"
+      }
+    },
+    {
+      "id": "dr-13",
+      "question": "你说「上了 AI 之后快了 3 倍」，别人问你要证据，你拿得出什么？",
+      "hint": "「快了」需要对比。",
+      "answer": "一周原流程的任务量、单次耗时、返工率基线数据；改造后用同一口径再测一周；扣除工具订阅成本算出净值。拿不出基线，「快了 3 倍」就只是感觉。",
+      "ref": {
+        "label": "降本增效 · ROI 计算器",
+        "href": "#workflows"
       }
     }
   ]
