@@ -1,7 +1,31 @@
 {
-  "generatedAt": "2026-12-11T15:32:31.069Z",
+  "generatedAt": "2026-12-12T14:58:30.128Z",
   "sourceCount": 6,
   "items": [
+    {
+      "id": "a0beaac744c1",
+      "title": "Introducing GPT‑6.3 Astra",
+      "summary": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "publishedAt": "2026-12-11T19:00:00.000Z",
+      "category": "大模型",
+      "readTime": 2,
+      "why": "这是来自 OpenAI 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
+      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
+    },
+    {
+      "id": "9142f0950fbe",
+      "title": "10 years: From a landmark paper to one million AI eye screenings",
+      "summary": "Health & Bioscience",
+      "source": "Google Research",
+      "url": "https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/",
+      "publishedAt": "2026-12-11T17:00:02.000Z",
+      "category": "大模型",
+      "readTime": 2,
+      "why": "这是来自 Google Research 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
+      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
+    },
     {
       "id": "34019ad79910",
       "title": "Easing power grid congestion",
@@ -12,6 +36,18 @@
       "category": "大模型",
       "readTime": 2,
       "why": "这是来自 Google DeepMind 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
+      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
+    },
+    {
+      "id": "e9e709dd7903",
+      "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+      "summary": "Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber. Its browser engineers assess the findings and review fixes before they reach users.",
+      "source": "OpenAI",
+      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "category": "行业应用",
+      "readTime": 2,
+      "why": "这是来自 OpenAI 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
       "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
     },
     {
@@ -249,42 +285,6 @@
       "source": "OpenAI",
       "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
       "publishedAt": "2026-12-09T09:00:00.000Z",
-      "category": "大模型",
-      "readTime": 2,
-      "why": "这是来自 OpenAI 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
-      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
-    },
-    {
-      "id": "26005cd2c688",
-      "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
-      "summary": "原始信源未提供摘要，请打开原文了解完整内容。",
-      "source": "Hugging Face",
-      "url": "https://huggingface.co/blog/recall-eval",
-      "publishedAt": "2026-12-09T00:00:00.000Z",
-      "category": "智能体",
-      "readTime": 2,
-      "why": "这是来自 Hugging Face 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
-      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
-    },
-    {
-      "id": "94f28cd590f8",
-      "title": "Global models, local rivers: our flood forecasting pilot with the WMO",
-      "summary": "Climate & Sustainability",
-      "source": "Google Research",
-      "url": "https://research.google/blog/global-models-local-rivers-our-flood-forecasting-pilot-with-the-wmo/",
-      "publishedAt": "2026-12-08T22:34:04.000Z",
-      "category": "大模型",
-      "readTime": 2,
-      "why": "这是来自 Google Research 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
-      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
-    },
-    {
-      "id": "32a73805d662",
-      "title": "Scaling a coordinated response to critical vulnerabilities",
-      "summary": "Learn how OpenAI uses Codex to coordinate vulnerability response, assess risks across software products, and test defenses before patches are available.",
-      "source": "OpenAI",
-      "url": "https://openai.com/index/vulnerability-response-with-ai",
-      "publishedAt": "2026-12-08T18:00:00.000Z",
       "category": "大模型",
       "readTime": 2,
       "why": "这是来自 OpenAI 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
