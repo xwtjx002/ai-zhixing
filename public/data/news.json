@@ -1,7 +1,31 @@
 {
-  "generatedAt": "2026-12-15T19:43:50.035Z",
+  "generatedAt": "2026-12-16T11:51:38.707Z",
   "sourceCount": 6,
   "items": [
+    {
+      "id": "bab42aca1526",
+      "title": "How Deutsche Telekom turns conversation into connection",
+      "summary": "Discover how Deutsche Telekom uses OpenAI models and Codex to build real-time AI translation into phone calls, breaking language barriers and accelerating innovation.",
+      "source": "OpenAI",
+      "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+      "publishedAt": "2026-12-16T00:00:00.000Z",
+      "category": "行业应用",
+      "readTime": 2,
+      "why": "这是来自 OpenAI 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
+      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
+    },
+    {
+      "id": "c47799078b66",
+      "title": "Google Research 2026: Asking bold questions, accelerating breakthroughs",
+      "summary": "Algorithms & Theory",
+      "source": "Google Research",
+      "url": "https://research.google/blog/asking-bold-questions-accelerating-breakthroughs/",
+      "publishedAt": "2026-12-15T20:59:02.000Z",
+      "category": "大模型",
+      "readTime": 2,
+      "why": "这是来自 Google Research 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
+      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
+    },
     {
       "id": "c89a305ded37",
       "title": "Lyria 4: Evolving music generation into co-production",
@@ -27,11 +51,11 @@
       "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
     },
     {
-      "id": "3234257a61f6",
-      "title": "The judgement bubble",
-      "summary": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
+      "id": "4474ad40f155",
+      "title": "Dynamic Weird Machine Programming",
+      "summary": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought.",
       "source": "OpenAI",
-      "url": "https://openai.com/index/the-judgement-bubble",
+      "url": "https://openai.com/index/dynamic-weird-machine-programming",
       "publishedAt": "2026-12-15T18:00:00.000Z",
       "category": "大模型",
       "readTime": 2,
@@ -39,11 +63,11 @@
       "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
     },
     {
-      "id": "4474ad40f155",
-      "title": "Dynamic Weird Machine Programming",
-      "summary": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought.",
+      "id": "3234257a61f6",
+      "title": "The judgement bubble",
+      "summary": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
       "source": "OpenAI",
-      "url": "https://openai.com/index/dynamic-weird-machine-programming",
+      "url": "https://openai.com/index/the-judgement-bubble",
       "publishedAt": "2026-12-15T18:00:00.000Z",
       "category": "大模型",
       "readTime": 2,
@@ -84,6 +108,18 @@
       "category": "开源生态",
       "readTime": 2,
       "why": "这是来自 Hugging Face 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
+      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
+    },
+    {
+      "id": "ff2380d1c077",
+      "title": "Gemini Decision 2: A frontier decision model",
+      "summary": "原始信源未提供摘要，请打开原文了解完整内容。",
+      "source": "Google DeepMind",
+      "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+      "publishedAt": "2026-12-15T09:55:26.000Z",
+      "category": "大模型",
+      "readTime": 2,
+      "why": "这是来自 Google DeepMind 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
       "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
     },
     {
@@ -195,11 +231,11 @@
       "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
     },
     {
-      "id": "e7d1442e1656",
-      "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
-      "summary": "Ollive AI is building an insurance layer for AI liability using the Decisions API to flag potential violations and Codex to test fixes.",
+      "id": "b14c2b6f4293",
+      "title": "How teams across MIXI build software with Codex",
+      "summary": "MIXI uses Codex to test mobile games and build tools across teams. One employee who had never coded connected a robot to a sensor for a trial in about a week.",
       "source": "OpenAI",
-      "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
+      "url": "https://openai.com/business/customer-stories/mixi-codex",
       "publishedAt": "2026-12-14T00:00:00.000Z",
       "category": "行业应用",
       "readTime": 2,
@@ -219,11 +255,11 @@
       "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
     },
     {
-      "id": "b14c2b6f4293",
-      "title": "How teams across MIXI build software with Codex",
-      "summary": "MIXI uses Codex to test mobile games and build tools across teams. One employee who had never coded connected a robot to a sensor for a trial in about a week.",
+      "id": "e7d1442e1656",
+      "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
+      "summary": "Ollive AI is building an insurance layer for AI liability using the Decisions API to flag potential violations and Codex to test fixes.",
       "source": "OpenAI",
-      "url": "https://openai.com/business/customer-stories/mixi-codex",
+      "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
       "publishedAt": "2026-12-14T00:00:00.000Z",
       "category": "行业应用",
       "readTime": 2,
@@ -252,42 +288,6 @@
       "category": "大模型",
       "readTime": 2,
       "why": "这是来自 Google Research 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
-      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
-    },
-    {
-      "id": "34019ad79910",
-      "title": "Easing power grid congestion",
-      "summary": "CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds.",
-      "source": "Google DeepMind",
-      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
-      "publishedAt": "2026-12-11T14:59:34.000Z",
-      "category": "大模型",
-      "readTime": 2,
-      "why": "这是来自 Google DeepMind 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
-      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
-    },
-    {
-      "id": "e9e709dd7903",
-      "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
-      "summary": "Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber. Its browser engineers assess the findings and review fixes before they reach users.",
-      "source": "OpenAI",
-      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
-      "publishedAt": "2026-12-11T00:00:00.000Z",
-      "category": "行业应用",
-      "readTime": 2,
-      "why": "这是来自 OpenAI 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
-      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
-    },
-    {
-      "id": "51f2b3cffcab",
-      "title": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
-      "summary": "原始信源未提供摘要，请打开原文了解完整内容。",
-      "source": "Hugging Face",
-      "url": "https://huggingface.co/blog/training-swarms-part-2",
-      "publishedAt": "2026-12-11T00:00:00.000Z",
-      "category": "开源生态",
-      "readTime": 2,
-      "why": "这是来自 Hugging Face 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
       "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
     }
   ]
