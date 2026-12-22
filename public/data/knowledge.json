@@ -1,16 +1,7 @@
 {
-  "generatedAt": "2026-12-21T06:00:10.630Z",
-  "seed": 0,
+  "generatedAt": "2026-12-22T06:54:54.953Z",
+  "seed": 1,
   "entries": [
-    {
-      "id": "kb-prompt-four-part",
-      "title": "提示词的四段式结构",
-      "body": "稳定的提示词几乎都是四段：角色（你是谁）、输入（给你什么）、规则（硬约束是什么）、输出格式（长什么样）。缺任何一段，返工率都会明显上升。最容易漏的是「规则」——不写「无依据时拒答」，模型就会硬编。",
-      "tag": "方法",
-      "source": "Anthropic 提示词工程指南",
-      "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
-      "date": "2026-12-01"
-    },
     {
       "id": "kb-agent-vs-workflow",
       "title": "什么时候该用智能体，什么时候该用工作流",
@@ -217,19 +208,18 @@
       "source": "OpenClaw 官网",
       "url": "https://openclaw.ai",
       "date": "2026-12-08"
+    },
+    {
+      "id": "kb-prompt-four-part",
+      "title": "提示词的四段式结构",
+      "body": "稳定的提示词几乎都是四段：角色（你是谁）、输入（给你什么）、规则（硬约束是什么）、输出格式（长什么样）。缺任何一段，返工率都会明显上升。最容易漏的是「规则」——不写「无依据时拒答」，模型就会硬编。",
+      "tag": "方法",
+      "source": "Anthropic 提示词工程指南",
+      "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+      "date": "2026-12-01"
     }
   ],
   "drills": [
-    {
-      "id": "dr-01",
-      "question": "你要给一个客服智能体写人设，下列哪句必须写进规则里？",
-      "hint": "想想什么情况下模型会硬编答案。",
-      "answer": "必须写「资料里没有的信息只回复『该问题需要人工确认』，不要猜测」。这句是拒答边界，缺了它模型就会用听起来合理的语气编答案。其余像「你是一个专业的客服」属于无效描述。",
-      "ref": {
-        "label": "术语 · 提示词",
-        "href": "term:prompt"
-      }
-    },
     {
       "id": "dr-02",
       "question": "一个流程有 5 个固定步骤、中间不需要判断，该用智能体还是工作流？",
@@ -418,6 +408,16 @@
       "ref": {
         "label": "装备库 · 权限与审计",
         "href": "#gear"
+      }
+    },
+    {
+      "id": "dr-01",
+      "question": "你要给一个客服智能体写人设，下列哪句必须写进规则里？",
+      "hint": "想想什么情况下模型会硬编答案。",
+      "answer": "必须写「资料里没有的信息只回复『该问题需要人工确认』，不要猜测」。这句是拒答边界，缺了它模型就会用听起来合理的语气编答案。其余像「你是一个专业的客服」属于无效描述。",
+      "ref": {
+        "label": "术语 · 提示词",
+        "href": "term:prompt"
       }
     }
   ]
