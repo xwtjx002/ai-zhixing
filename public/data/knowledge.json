@@ -1,16 +1,7 @@
 {
-  "generatedAt": "2026-12-22T06:54:54.953Z",
-  "seed": 1,
+  "generatedAt": "2026-12-23T06:22:44.125Z",
+  "seed": 2,
   "entries": [
-    {
-      "id": "kb-agent-vs-workflow",
-      "title": "什么时候该用智能体，什么时候该用工作流",
-      "body": "判断标准只有一条：步骤是否固定。步骤固定就写死的工作流，更便宜、更稳、更好测；步骤需要根据中间结果动态决定，才值得上智能体。把固定流程做成智能体，是最常见的过度设计。",
-      "tag": "概念",
-      "source": "Anthropic 构建高效智能体",
-      "url": "https://www.anthropic.com/research/building-effective-agents",
-      "date": "2026-12-02"
-    },
     {
       "id": "kb-step-limit",
       "title": "智能体必须设步数上限",
@@ -217,19 +208,18 @@
       "source": "Anthropic 提示词工程指南",
       "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
       "date": "2026-12-01"
+    },
+    {
+      "id": "kb-agent-vs-workflow",
+      "title": "什么时候该用智能体，什么时候该用工作流",
+      "body": "判断标准只有一条：步骤是否固定。步骤固定就写死的工作流，更便宜、更稳、更好测；步骤需要根据中间结果动态决定，才值得上智能体。把固定流程做成智能体，是最常见的过度设计。",
+      "tag": "概念",
+      "source": "Anthropic 构建高效智能体",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "date": "2026-12-02"
     }
   ],
   "drills": [
-    {
-      "id": "dr-02",
-      "question": "一个流程有 5 个固定步骤、中间不需要判断，该用智能体还是工作流？",
-      "hint": "步骤固定意味着什么？",
-      "answer": "用工作流。步骤固定时，写死的流水线更便宜、更稳定、更容易测试；上智能体只会增加不确定性和 token 消耗。智能体只在步骤需要根据中间结果动态决定时才值得。",
-      "ref": {
-        "label": "术语 · AI 工作流",
-        "href": "term:workflow"
-      }
-    },
     {
       "id": "dr-03",
       "question": "你写了一个会调用工具的智能体，它陷入死循环反复调同一个工具。问题出在哪，怎么修？",
@@ -418,6 +408,16 @@
       "ref": {
         "label": "术语 · 提示词",
         "href": "term:prompt"
+      }
+    },
+    {
+      "id": "dr-02",
+      "question": "一个流程有 5 个固定步骤、中间不需要判断，该用智能体还是工作流？",
+      "hint": "步骤固定意味着什么？",
+      "answer": "用工作流。步骤固定时，写死的流水线更便宜、更稳定、更容易测试；上智能体只会增加不确定性和 token 消耗。智能体只在步骤需要根据中间结果动态决定时才值得。",
+      "ref": {
+        "label": "术语 · AI 工作流",
+        "href": "term:workflow"
       }
     }
   ]
