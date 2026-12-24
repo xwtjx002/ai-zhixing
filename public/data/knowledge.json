@@ -1,16 +1,7 @@
 {
-  "generatedAt": "2026-12-23T06:22:44.125Z",
-  "seed": 2,
+  "generatedAt": "2026-12-24T06:31:33.778Z",
+  "seed": 3,
   "entries": [
-    {
-      "id": "kb-step-limit",
-      "title": "智能体必须设步数上限",
-      "body": "没有步数上限的 Agent 迟早会陷入循环：反复调同一个工具、反复重试同一个失败请求。一个循环提示词就能烧掉整月额度。实现上在状态里维护已执行步数，超过上限强制走结束节点。",
-      "tag": "避坑",
-      "source": "LangGraph 官方文档",
-      "url": "https://langchain-ai.github.io/langgraph/",
-      "date": "2026-12-03"
-    },
     {
       "id": "kb-rag-chunk",
       "title": "RAG 的上限由切块决定，不由模型决定",
@@ -217,19 +208,18 @@
       "source": "Anthropic 构建高效智能体",
       "url": "https://www.anthropic.com/research/building-effective-agents",
       "date": "2026-12-02"
+    },
+    {
+      "id": "kb-step-limit",
+      "title": "智能体必须设步数上限",
+      "body": "没有步数上限的 Agent 迟早会陷入循环：反复调同一个工具、反复重试同一个失败请求。一个循环提示词就能烧掉整月额度。实现上在状态里维护已执行步数，超过上限强制走结束节点。",
+      "tag": "避坑",
+      "source": "LangGraph 官方文档",
+      "url": "https://langchain-ai.github.io/langgraph/",
+      "date": "2026-12-03"
     }
   ],
   "drills": [
-    {
-      "id": "dr-03",
-      "question": "你写了一个会调用工具的智能体，它陷入死循环反复调同一个工具。问题出在哪，怎么修？",
-      "hint": "状态里少了什么？",
-      "answer": "没设步数上限。修法：在状态里维护已执行步数，超过上限（通常 8–20）强制走结束节点；同时给工具调用加失败重试上限和相同参数去重。",
-      "ref": {
-        "label": "教程 · LangGraph",
-        "href": "agent:langgraph"
-      }
-    },
     {
       "id": "dr-04",
       "question": "RAG 回答不准，第一步该做什么？",
@@ -418,6 +408,16 @@
       "ref": {
         "label": "术语 · AI 工作流",
         "href": "term:workflow"
+      }
+    },
+    {
+      "id": "dr-03",
+      "question": "你写了一个会调用工具的智能体，它陷入死循环反复调同一个工具。问题出在哪，怎么修？",
+      "hint": "状态里少了什么？",
+      "answer": "没设步数上限。修法：在状态里维护已执行步数，超过上限（通常 8–20）强制走结束节点；同时给工具调用加失败重试上限和相同参数去重。",
+      "ref": {
+        "label": "教程 · LangGraph",
+        "href": "agent:langgraph"
       }
     }
   ]
