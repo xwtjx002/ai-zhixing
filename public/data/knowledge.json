@@ -1,16 +1,7 @@
 {
-  "generatedAt": "2026-12-24T06:31:33.778Z",
-  "seed": 3,
+  "generatedAt": "2026-12-25T06:41:00.135Z",
+  "seed": 4,
   "entries": [
-    {
-      "id": "kb-rag-chunk",
-      "title": "RAG 的上限由切块决定，不由模型决定",
-      "body": "检索不到的内容，再强的模型也答不出来。切块常见区间是 500–800 字，原则是每一块语义完整：不要把一条规则切成两段，不要把表格标题和数据分开。上线前随机抽 5 块看一眼，比调十次模型参数有用。",
-      "tag": "方法",
-      "source": "Dify 知识库文档",
-      "url": "https://docs.dify.ai/zh-hans/guides/knowledge-base",
-      "date": "2026-12-04"
-    },
     {
       "id": "kb-eval-first",
       "title": "评分口径要先写死再跑分",
@@ -217,19 +208,18 @@
       "source": "LangGraph 官方文档",
       "url": "https://langchain-ai.github.io/langgraph/",
       "date": "2026-12-03"
+    },
+    {
+      "id": "kb-rag-chunk",
+      "title": "RAG 的上限由切块决定，不由模型决定",
+      "body": "检索不到的内容，再强的模型也答不出来。切块常见区间是 500–800 字，原则是每一块语义完整：不要把一条规则切成两段，不要把表格标题和数据分开。上线前随机抽 5 块看一眼，比调十次模型参数有用。",
+      "tag": "方法",
+      "source": "Dify 知识库文档",
+      "url": "https://docs.dify.ai/zh-hans/guides/knowledge-base",
+      "date": "2026-12-04"
     }
   ],
   "drills": [
-    {
-      "id": "dr-04",
-      "question": "RAG 回答不准，第一步该做什么？",
-      "hint": "答案质量的上限由什么决定？",
-      "answer": "先查检索有没有命中正确段落，而不是换模型。随机抽 5 个分段看切得对不对、测几条真实问题的检索召回。检索不到的内容，再强的模型也答不出来。",
-      "ref": {
-        "label": "术语 · 检索增强生成",
-        "href": "term:rag"
-      }
-    },
     {
       "id": "dr-05",
       "question": "你要评估两个模型谁更好，正确的顺序是什么？",
@@ -418,6 +408,16 @@
       "ref": {
         "label": "教程 · LangGraph",
         "href": "agent:langgraph"
+      }
+    },
+    {
+      "id": "dr-04",
+      "question": "RAG 回答不准，第一步该做什么？",
+      "hint": "答案质量的上限由什么决定？",
+      "answer": "先查检索有没有命中正确段落，而不是换模型。随机抽 5 个分段看切得对不对、测几条真实问题的检索召回。检索不到的内容，再强的模型也答不出来。",
+      "ref": {
+        "label": "术语 · 检索增强生成",
+        "href": "term:rag"
       }
     }
   ]
