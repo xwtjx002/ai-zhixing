@@ -1,16 +1,7 @@
 {
-  "generatedAt": "2026-12-26T06:24:01.651Z",
-  "seed": 5,
+  "generatedAt": "2026-12-27T06:14:46.761Z",
+  "seed": 6,
   "entries": [
-    {
-      "id": "kb-tool-docstring",
-      "title": "工具的说明文字就是给模型看的说明书",
-      "body": "写工具时最容易被忽略的是 docstring。它不是给人看的注释，而是模型判断「什么时候该调这个工具、参数怎么填」的唯一依据。写清参数格式、取值范围、什么时候不该用，比在提示词里反复强调有效得多。",
-      "tag": "避坑",
-      "source": "OpenAI Agents SDK 文档",
-      "url": "https://openai.github.io/openai-agents-python/",
-      "date": "2026-12-06"
-    },
     {
       "id": "kb-human-gate",
       "title": "高风险动作永远留人工闸门",
@@ -217,19 +208,18 @@
       "source": "promptfoo 文档",
       "url": "https://www.promptfoo.dev/docs/intro/",
       "date": "2026-12-05"
+    },
+    {
+      "id": "kb-tool-docstring",
+      "title": "工具的说明文字就是给模型看的说明书",
+      "body": "写工具时最容易被忽略的是 docstring。它不是给人看的注释，而是模型判断「什么时候该调这个工具、参数怎么填」的唯一依据。写清参数格式、取值范围、什么时候不该用，比在提示词里反复强调有效得多。",
+      "tag": "避坑",
+      "source": "OpenAI Agents SDK 文档",
+      "url": "https://openai.github.io/openai-agents-python/",
+      "date": "2026-12-06"
     }
   ],
   "drills": [
-    {
-      "id": "dr-06",
-      "question": "给智能体接了一个查询订单的工具，模型总是传错订单号格式。问题最可能在哪？",
-      "hint": "模型靠什么判断参数怎么填？",
-      "answer": "在工具的说明文字（docstring）。它不是给人看的注释，而是模型判断参数格式的唯一依据。要写清「order_id 形如 ORD-12345」这类格式说明和取值范围。",
-      "ref": {
-        "label": "教程 · OpenAI Agents SDK",
-        "href": "agent:openai-agents"
-      }
-    },
     {
       "id": "dr-07",
       "question": "智能体要执行「给客户发邮件」这个动作，该怎么设置？",
@@ -418,6 +408,16 @@
       "ref": {
         "label": "学习路径 · 评测与治理",
         "href": "#roadmap"
+      }
+    },
+    {
+      "id": "dr-06",
+      "question": "给智能体接了一个查询订单的工具，模型总是传错订单号格式。问题最可能在哪？",
+      "hint": "模型靠什么判断参数怎么填？",
+      "answer": "在工具的说明文字（docstring）。它不是给人看的注释，而是模型判断参数格式的唯一依据。要写清「order_id 形如 ORD-12345」这类格式说明和取值范围。",
+      "ref": {
+        "label": "教程 · OpenAI Agents SDK",
+        "href": "agent:openai-agents"
       }
     }
   ]
