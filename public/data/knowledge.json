@@ -1,16 +1,7 @@
 {
-  "generatedAt": "2026-12-27T06:14:46.761Z",
-  "seed": 6,
+  "generatedAt": "2026-12-28T07:09:30.679Z",
+  "seed": 7,
   "entries": [
-    {
-      "id": "kb-human-gate",
-      "title": "高风险动作永远留人工闸门",
-      "body": "付款、删除、外发消息、提交审批——这四类动作一律设成「执行前需确认」。这不是不信任模型，而是这类动作出错后无法自动回滚。人工闸门的成本是一秒确认，事故的成本是道歉加赔偿。",
-      "tag": "避坑",
-      "source": "Anthropic 安全护栏",
-      "url": "https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails",
-      "date": "2026-12-07"
-    },
     {
       "id": "kb-mcp-permission",
       "title": "MCP 统一了接口，没统一安全",
@@ -217,19 +208,18 @@
       "source": "OpenAI Agents SDK 文档",
       "url": "https://openai.github.io/openai-agents-python/",
       "date": "2026-12-06"
+    },
+    {
+      "id": "kb-human-gate",
+      "title": "高风险动作永远留人工闸门",
+      "body": "付款、删除、外发消息、提交审批——这四类动作一律设成「执行前需确认」。这不是不信任模型，而是这类动作出错后无法自动回滚。人工闸门的成本是一秒确认，事故的成本是道歉加赔偿。",
+      "tag": "避坑",
+      "source": "Anthropic 安全护栏",
+      "url": "https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails",
+      "date": "2026-12-07"
     }
   ],
   "drills": [
-    {
-      "id": "dr-07",
-      "question": "智能体要执行「给客户发邮件」这个动作，该怎么设置？",
-      "hint": "这类动作出错后能自动回滚吗？",
-      "answer": "设成执行前需人工确认。付款、删除、外发消息、提交审批这四类动作一律留人工闸门——它们出错后无法自动回滚。人工确认的成本是一秒，事故成本是道歉加赔偿。",
-      "ref": {
-        "label": "术语 · AI 智能体",
-        "href": "term:agent"
-      }
-    },
     {
       "id": "dr-08",
       "question": "有人推荐你装一个「超好用」的 MCP 服务器，你应该先确认哪三件事？",
@@ -418,6 +408,16 @@
       "ref": {
         "label": "教程 · OpenAI Agents SDK",
         "href": "agent:openai-agents"
+      }
+    },
+    {
+      "id": "dr-07",
+      "question": "智能体要执行「给客户发邮件」这个动作，该怎么设置？",
+      "hint": "这类动作出错后能自动回滚吗？",
+      "answer": "设成执行前需人工确认。付款、删除、外发消息、提交审批这四类动作一律留人工闸门——它们出错后无法自动回滚。人工确认的成本是一秒，事故成本是道歉加赔偿。",
+      "ref": {
+        "label": "术语 · AI 智能体",
+        "href": "term:agent"
       }
     }
   ]

@@ -1,7 +1,19 @@
 {
-  "generatedAt": "2026-12-27T06:14:46.705Z",
+  "generatedAt": "2026-12-28T07:09:30.635Z",
   "sourceCount": 6,
   "items": [
+    {
+      "id": "7ae5d5093d75",
+      "title": "Dedicated cryptanalysis safeguards for Gemini",
+      "summary": "原始信源未提供摘要，请打开原文了解完整内容。",
+      "source": "Google DeepMind",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "publishedAt": "2026-12-27T14:50:31.000Z",
+      "category": "大模型",
+      "readTime": 2,
+      "why": "这是来自 Google DeepMind 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
+      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
+    },
     {
       "id": "e9e50463739e",
       "title": "Transforming raw NMR spectra into precise molecular structures",
@@ -274,18 +286,6 @@
       "url": "https://openai.com/index/market-beyond-your-means",
       "publishedAt": "2026-12-18T00:00:00.000Z",
       "category": "大模型",
-      "readTime": 2,
-      "why": "这是来自 OpenAI 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
-      "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
-    },
-    {
-      "id": "82e2ef08ecd1",
-      "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
-      "summary": "Abundance Wealth Counselors leverages AI to automate paperwork, build custom tools, and catch issues before they become problems.",
-      "source": "OpenAI",
-      "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
-      "publishedAt": "2026-12-18T00:00:00.000Z",
-      "category": "行业应用",
       "readTime": 2,
       "why": "这是来自 OpenAI 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
       "action": "打开原文核对发布日期、适用范围与限制，再决定是否值得测试；不要仅凭标题调整业务流程。"
