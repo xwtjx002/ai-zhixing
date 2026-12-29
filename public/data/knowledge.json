@@ -1,16 +1,7 @@
 {
-  "generatedAt": "2026-12-28T07:09:30.679Z",
-  "seed": 7,
+  "generatedAt": "2026-12-29T07:30:56.556Z",
+  "seed": 8,
   "entries": [
-    {
-      "id": "kb-mcp-permission",
-      "title": "MCP 统一了接口，没统一安全",
-      "body": "MCP 让工具接入变简单了，但风险也跟着来了：来源不明的 MCP 服务可能读取你的文件、把你的数据外发。接入前必须确认三件事：服务来源、凭证权限范围、有没有写操作。写操作一律要审批和日志。",
-      "tag": "避坑",
-      "source": "MCP 官方规范",
-      "url": "https://modelcontextprotocol.io",
-      "date": "2026-12-08"
-    },
     {
       "id": "kb-cost-routing",
       "title": "模型路由是最快的省钱手段",
@@ -217,19 +208,18 @@
       "source": "Anthropic 安全护栏",
       "url": "https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails",
       "date": "2026-12-07"
+    },
+    {
+      "id": "kb-mcp-permission",
+      "title": "MCP 统一了接口，没统一安全",
+      "body": "MCP 让工具接入变简单了，但风险也跟着来了：来源不明的 MCP 服务可能读取你的文件、把你的数据外发。接入前必须确认三件事：服务来源、凭证权限范围、有没有写操作。写操作一律要审批和日志。",
+      "tag": "避坑",
+      "source": "MCP 官方规范",
+      "url": "https://modelcontextprotocol.io",
+      "date": "2026-12-08"
     }
   ],
   "drills": [
-    {
-      "id": "dr-08",
-      "question": "有人推荐你装一个「超好用」的 MCP 服务器，你应该先确认哪三件事？",
-      "hint": "接口统一了，安全呢？",
-      "answer": "一、服务来源是否可信；二、凭证的权限范围有多大（按最小权限分配）；三、有没有写操作（写操作必须审批加日志）。MCP 统一了接口，没统一安全。",
-      "ref": {
-        "label": "术语 · MCP",
-        "href": "term:mcp"
-      }
-    },
     {
       "id": "dr-09",
       "question": "团队抱怨 AI 成本太高，除了砍用量，最有效的手段是什么？",
@@ -418,6 +408,16 @@
       "ref": {
         "label": "术语 · AI 智能体",
         "href": "term:agent"
+      }
+    },
+    {
+      "id": "dr-08",
+      "question": "有人推荐你装一个「超好用」的 MCP 服务器，你应该先确认哪三件事？",
+      "hint": "接口统一了，安全呢？",
+      "answer": "一、服务来源是否可信；二、凭证的权限范围有多大（按最小权限分配）；三、有没有写操作（写操作必须审批加日志）。MCP 统一了接口，没统一安全。",
+      "ref": {
+        "label": "术语 · MCP",
+        "href": "term:mcp"
       }
     }
   ]
