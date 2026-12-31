@@ -1,16 +1,7 @@
 {
-  "generatedAt": "2026-12-30T06:57:41.582Z",
-  "seed": 9,
+  "generatedAt": "2026-12-31T07:00:14.387Z",
+  "seed": 10,
   "entries": [
-    {
-      "id": "kb-local-first",
-      "title": "本地运行不等于数据不出门",
-      "body": "像 OpenClaw 这类本地优先的 Agent，软件和记忆确实在你机器上；但只要用云端模型，消息和文件内容仍然会发给模型服务商。要真正做到数据不出门，需要本地模型 + 本地向量库 + 本地工具链，三者缺一不可。",
-      "tag": "概念",
-      "source": "OpenClaw 官网",
-      "url": "https://openclaw.ai",
-      "date": "2026-12-08"
-    },
     {
       "id": "kb-citation-check",
       "title": "引用链接存在不等于内容准确",
@@ -217,19 +208,18 @@
       "source": "OpenAI 定价页",
       "url": "https://openai.com/api/pricing/",
       "date": "2026-12-08"
+    },
+    {
+      "id": "kb-local-first",
+      "title": "本地运行不等于数据不出门",
+      "body": "像 OpenClaw 这类本地优先的 Agent，软件和记忆确实在你机器上；但只要用云端模型，消息和文件内容仍然会发给模型服务商。要真正做到数据不出门，需要本地模型 + 本地向量库 + 本地工具链，三者缺一不可。",
+      "tag": "概念",
+      "source": "OpenClaw 官网",
+      "url": "https://openclaw.ai",
+      "date": "2026-12-08"
     }
   ],
   "drills": [
-    {
-      "id": "dr-10",
-      "question": "你在自己电脑上装了本地优先的智能体，说「数据不出门」对吗？",
-      "hint": "模型在哪里？",
-      "answer": "不对。软件和记忆在本地，但只要用云端模型，消息和文件内容仍会发给模型服务商。要真正不出门需要本地模型 + 本地向量库 + 本地工具链，三者缺一不可。",
-      "ref": {
-        "label": "教程 · OpenClaw",
-        "href": "agent:openclaw"
-      }
-    },
     {
       "id": "dr-11",
       "question": "AI 搜索给了一个带引用的答案，引用链接都在，能不能直接用？",
@@ -418,6 +408,16 @@
       "ref": {
         "label": "术语 · Token",
         "href": "term:token"
+      }
+    },
+    {
+      "id": "dr-10",
+      "question": "你在自己电脑上装了本地优先的智能体，说「数据不出门」对吗？",
+      "hint": "模型在哪里？",
+      "answer": "不对。软件和记忆在本地，但只要用云端模型，消息和文件内容仍会发给模型服务商。要真正不出门需要本地模型 + 本地向量库 + 本地工具链，三者缺一不可。",
+      "ref": {
+        "label": "教程 · OpenClaw",
+        "href": "agent:openclaw"
       }
     }
   ]
