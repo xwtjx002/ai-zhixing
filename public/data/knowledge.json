@@ -1,16 +1,7 @@
 {
-  "generatedAt": "2026-12-31T07:00:14.387Z",
-  "seed": 10,
+  "generatedAt": "2027-01-01T07:25:34.325Z",
+  "seed": 11,
   "entries": [
-    {
-      "id": "kb-citation-check",
-      "title": "引用链接存在不等于内容准确",
-      "body": "带引用的 AI 搜索最容易给人「已经核实过」的错觉。必须点开链接看原文是不是真的支持这句话。常见问题：断章取义、把营销稿当事实、链接已失效。关键数字至少找两个独立来源。",
-      "tag": "避坑",
-      "source": "Perplexity 帮助中心",
-      "url": "https://www.perplexity.ai/hub/help-center",
-      "date": "2026-12-08"
-    },
     {
       "id": "kb-agents-md",
       "title": "给编码智能体写一份项目规范文件",
@@ -217,19 +208,18 @@
       "source": "OpenClaw 官网",
       "url": "https://openclaw.ai",
       "date": "2026-12-08"
+    },
+    {
+      "id": "kb-citation-check",
+      "title": "引用链接存在不等于内容准确",
+      "body": "带引用的 AI 搜索最容易给人「已经核实过」的错觉。必须点开链接看原文是不是真的支持这句话。常见问题：断章取义、把营销稿当事实、链接已失效。关键数字至少找两个独立来源。",
+      "tag": "避坑",
+      "source": "Perplexity 帮助中心",
+      "url": "https://www.perplexity.ai/hub/help-center",
+      "date": "2026-12-08"
     }
   ],
   "drills": [
-    {
-      "id": "dr-11",
-      "question": "AI 搜索给了一个带引用的答案，引用链接都在，能不能直接用？",
-      "hint": "链接存在代表什么？",
-      "answer": "不能。必须点开看原文是否真的支持这句话。常见问题是断章取义、把营销稿当事实、链接已失效。关键数字至少找两个独立来源交叉验证。",
-      "ref": {
-        "label": "术语 · 幻觉",
-        "href": "term:hallucination"
-      }
-    },
     {
       "id": "dr-12",
       "question": "用编码智能体改完代码，测试全绿，可以直接提交吗？",
@@ -418,6 +408,16 @@
       "ref": {
         "label": "教程 · OpenClaw",
         "href": "agent:openclaw"
+      }
+    },
+    {
+      "id": "dr-11",
+      "question": "AI 搜索给了一个带引用的答案，引用链接都在，能不能直接用？",
+      "hint": "链接存在代表什么？",
+      "answer": "不能。必须点开看原文是否真的支持这句话。常见问题是断章取义、把营销稿当事实、链接已失效。关键数字至少找两个独立来源交叉验证。",
+      "ref": {
+        "label": "术语 · 幻觉",
+        "href": "term:hallucination"
       }
     }
   ]
