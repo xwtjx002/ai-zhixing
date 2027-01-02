@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T07:25:34.252Z",
+  "generatedAt": "2027-01-02T06:54:49.260Z",
   "sourceCount": 6,
   "items": [
     {
@@ -8,7 +8,7 @@
       "summary": "原始信源未提供摘要，请打开原文了解完整内容。",
       "source": "Hugging Face",
       "url": "https://huggingface.co/blog/agentic-resource-discovery",
-      "publishedAt": "2026-12-30T00:00:00.000Z",
+      "publishedAt": "2026-12-31T00:00:00.000Z",
       "category": "智能体",
       "readTime": 2,
       "why": "这是来自 Hugging Face 官方信源的近期更新，建议结合你的业务或学习方向判断其影响。",
